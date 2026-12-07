@@ -43,6 +43,19 @@ bookingDate.min = localBookingDate(bookingToday);
 bookingDate.max = localBookingDate(bookingLastDay);
 let slotRequest = 0;
 
+async function fetchAvailableSlots(service, date, signal) {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/available_appointment_slots`, {
+    method: 'POST',
+    headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ p_date: date, p_service: service }),
+    signal
+  });
+  if (!response.ok) throw new Error('Orele libere nu au putut fi încărcate.');
+  const slots = await response.json();
+  if (!Array.isArray(slots)) throw new Error('Orele libere nu au putut fi încărcate.');
+  return slots;
+}
+
 async function loadAvailableSlots() {
   const request = ++slotRequest;
   const service = bookingService.value;
@@ -54,18 +67,12 @@ async function loadAvailableSlots() {
 
   availabilityMessage.textContent = 'Verificăm orele disponibile...';
   try {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/available_appointment_slots`, {
-      method: 'POST',
-      headers: { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ p_date: date, p_service: service })
-    });
-    if (!response.ok) throw new Error('Orele libere nu au putut fi încărcate.');
-    const slots = await response.json();
+    const slots = await fetchAvailableSlots(service, date);
     if (request !== slotRequest) return;
     if (!slots.length) {
       bookingTime.innerHTML = '<option value="">Nu există ore libere în această zi</option>';
       availabilityMessage.textContent = 'Nu există suficient timp liber pentru această procedură. Alege altă zi.';
-      return;
+      return 'empty';
     }
     bookingTime.innerHTML = `<option value="">Alege ora</option>${slots.map(slot => `<option value="${escapeHtml(String(slot.slot_time).slice(0, 5))}">${escapeHtml(slot.label)}</option>`).join('')}`;
     bookingTime.disabled = false;
@@ -75,6 +82,7 @@ async function loadAvailableSlots() {
     if (request !== slotRequest) return;
     bookingTime.innerHTML = '<option value="">Orele nu sunt disponibile momentan</option>';
     availabilityMessage.textContent = error.message;
+    return 'error';
   }
 }
 
