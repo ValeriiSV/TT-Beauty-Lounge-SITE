@@ -356,6 +356,49 @@ footer .social-icon{background:var(--bg);width:42px;height:42px}
 
 /* The public booking is first; account management is optional. */
 .booking-account-column > .booking-form { margin-bottom: 14px; }
-#clientAccountOptions > summary { cursor: pointer; color: var(--ivory); font-weight: 600; padding: 4px 0; }
 #clientAccountOptions[open] > summary { margin-bottom: 12px; }
 #bkAccountHair.hidden, #bkAccountConsent.hidden, #bkGuestConsent.hidden, #clientAccountOptions.hidden { display: none !important; }
+
+/* A single accessible disclosure; the guest form above is unchanged. */
+#clientAccountOptions > .account-toggle {
+  isolation:isolate; position:relative; overflow:hidden; list-style:none;
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
+  gap:12px; min-height:60px; cursor:pointer; padding:9px 14px 9px 10px;
+  border:1px solid #9a7445; border-radius:15px;
+  background:linear-gradient(135deg,#402c23 0%,#251914 56%,#18110e 100%);
+  color:#fff3d6; font-size:14px; line-height:1.35; font-weight:700;
+  box-shadow:inset 0 1px 0 #f1ce8d22,0 8px 20px #130b0755;
+  transition:transform .2s ease,border-color .24s ease,box-shadow .24s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+#clientAccountOptions > .account-toggle::-webkit-details-marker { display:none; }
+.account-toggle::marker { content:''; }
+.account-toggle::after {
+  content:''; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:linear-gradient(110deg,transparent 22%,#f9d69525 48%,transparent 72%);
+  transform:translateX(-110%); opacity:0;
+  transition:transform .66s cubic-bezier(.2,.65,.22,1),opacity .2s ease;
+}
+.account-toggle__icon {
+  display:grid; place-items:center; color:#f8d89a;
+  width:38px; height:38px; border:1px solid #d8a96266; border-radius:11px;
+  background:linear-gradient(145deg,#795338,#3b251b);
+}
+.account-toggle__icon svg { width:21px; height:21px; }
+.account-toggle__arrow { width:19px; height:19px; color:#f3cf8e; transition:transform .3s cubic-bezier(.25,.75,.25,1); }
+#clientAccountOptions > .account-toggle:hover,
+#clientAccountOptions > .account-toggle:focus-visible,
+#clientAccountOptions[open] > .account-toggle {
+  border-color:#efc77f; box-shadow:inset 0 1px 0 #f1ce8d36,0 8px 24px #08050468;
+}
+#clientAccountOptions > .account-toggle:focus-visible { outline:2px solid #ffe2a9; outline-offset:3px; }
+#clientAccountOptions > .account-toggle:active { transform:scale(.985); }
+.account-toggle:hover::after,.account-toggle:focus-visible::after,#clientAccountOptions[open] > .account-toggle::after {
+  transform:translateX(110%); opacity:1;
+}
+#clientAccountOptions[open] .account-toggle__arrow { transform:rotate(180deg); }
+@media (prefers-reduced-motion:reduce) {
+  #clientAccountOptions > .account-toggle,.account-toggle::after,.account-toggle__arrow { transition:none; }
+  #clientAccountOptions > .account-toggle:active { transform:none; }
+  .account-toggle::after { display:none; }
+}

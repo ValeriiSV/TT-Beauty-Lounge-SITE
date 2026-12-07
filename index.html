@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=7">
+<link rel="stylesheet" href="css/styles.css?v=8">
 <link rel="stylesheet" href="css/logo-anim.css?v=1">
 <script type="application/ld+json">
 {
@@ -445,7 +445,11 @@
 
       <section class="client-auth-card" id="clientAuthCard">
         <details id="clientAccountOptions">
-          <summary>Ai deja cont? Intră în cont</summary>
+          <summary class="account-toggle">
+            <span class="account-toggle__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="8" r="3.1"/><path d="M5.5 19v-1.2a6.5 6.5 0 0 1 13 0V19"/></svg></span>
+            <span class="account-toggle__label">Ai deja cont? Intră în cont</span>
+            <svg class="account-toggle__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
           <div id="clientAuthLoggedOut">
           <h3>Cont client</h3>
           <p>Contul este opțional. Îl poți folosi pentru istoricul programărilor și notificări.</p>
