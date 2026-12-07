@@ -353,3 +353,9 @@ footer .social-icon{background:var(--bg);width:42px;height:42px}
 @media(max-width:900px){
   header .social-links{display:none}
 }
+
+/* The public booking is first; account management is optional. */
+.booking-account-column > .booking-form { margin-bottom: 14px; }
+#clientAccountOptions > summary { cursor: pointer; color: var(--ivory); font-weight: 600; padding: 4px 0; }
+#clientAccountOptions[open] > summary { margin-bottom: 12px; }
+#bkAccountHair.hidden, #bkAccountConsent.hidden, #bkGuestConsent.hidden, #clientAccountOptions.hidden { display: none !important; }

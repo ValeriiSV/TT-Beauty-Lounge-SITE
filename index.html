@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=6">
+<link rel="stylesheet" href="css/styles.css?v=7">
 <link rel="stylesheet" href="css/logo-anim.css?v=1">
 <script type="application/ld+json">
 {
@@ -362,51 +362,18 @@
     </div>
 
     <div class="booking-account-column">
-      <section class="client-auth-card" id="clientAuthCard">
-        <div id="clientAuthLoggedOut">
-          <h3>Cont client</h3>
-          <p>Creează un cont sau autentifică-te pentru a face o programare.</p>
-          <div class="auth-tabs"><button type="button" class="active" data-auth-mode="register">Creează cont</button><button type="button" data-auth-mode="login">Intră în cont</button></div>
-          <form id="clientAuthForm">
-            <div class="form-row" id="registerIdentityFields">
-              <div class="field"><label for="accountName">Nume și prenume</label><input id="accountName" autocomplete="name"></div>
-              <div class="field"><label for="accountPhone">Telefon</label><input id="accountPhone" type="tel" autocomplete="tel"></div>
-            </div>
-            <div class="form-row">
-              <div class="field"><label for="accountEmail">Email</label><input id="accountEmail" type="email" autocomplete="email" required></div>
-              <div class="field"><label for="accountPassword">Parolă</label><input id="accountPassword" type="password" minlength="6" autocomplete="new-password" required></div>
-            </div>
-            <button class="btn btn-primary" type="submit" id="clientAuthSubmit">Creează cont</button>
-            <p class="form-msg" id="clientAuthMessage" aria-live="polite"></p>
-          </form>
-        </div>
-        <div id="clientAuthLoggedIn" class="hidden">
-          <div class="account-head"><div><strong id="clientAccountName">Contul meu</strong><span id="clientAccountEmail"></span></div><button type="button" class="btn btn-ghost" id="clientLogoutBtn">Ieși</button></div>
-          <form id="siteNotificationForm" class="site-notification-form">
-            <fieldset>
-              <legend>Unde dorești notificările?</legend>
-              <label><input type="radio" name="siteNotificationChannel" value="email" checked> Email</label>
-              <label><input type="radio" name="siteNotificationChannel" value="telegram"> Telegram</label>
-            </fieldset>
-            <button type="submit" class="btn btn-ghost">Salvează notificările</button>
-            <p id="siteNotificationMessage" class="form-msg" aria-live="polite"></p>
-          </form>
-          <h4>Programările mele</h4><div id="clientBookings"><p>Se încarcă...</p></div>
-        </div>
-      </section>
-
-      <form class="booking-form auth-required hidden" id="bookingForm">
-        <h3 style="font-size:22px; color:var(--ivory); margin:0 0 6px;">Trimite o cerere de programare</h3>
-        <p style="color:var(--muted); font-size:14px; margin:0 0 10px;">Completează formularul, iar cererea va ajunge direct la administratorul salonului.</p>
+      <form class="booking-form" id="bookingForm">
+        <h3 style="font-size:22px; color:var(--ivory); margin:0 0 6px;">Programare fără cont</h3>
+        <p style="color:var(--muted); font-size:14px; margin:0 0 10px;">Alege serviciul și ora, apoi lasă numele și telefonul. Salonul te contactează pentru confirmare.</p>
 
         <div class="form-row">
           <div class="field">
             <label for="bkName">Nume complet</label>
-            <input type="text" id="bkName" required placeholder="Numele tău">
+            <input type="text" id="bkName" required minlength="2" maxlength="100" autocomplete="name" placeholder="Numele tău">
           </div>
           <div class="field">
             <label for="bkPhone">Telefon</label>
-            <input type="tel" id="bkPhone" required placeholder="07XX XXX XXX">
+            <input type="tel" id="bkPhone" required minlength="8" maxlength="30" autocomplete="tel" placeholder="07XX XXX XXX">
           </div>
         </div>
 
@@ -443,10 +410,10 @@
         </div>
         <div class="form-msg" id="bkAvailability" aria-live="polite"></div>
 
-        <div class="form-row">
+        <div class="form-row hidden" id="bkAccountHair" aria-hidden="true">
           <div class="field">
             <label for="bkHairLength">Lungimea părului</label>
-            <select id="bkHairLength" required>
+            <select id="bkHairLength" disabled>
               <option value="">Alege lungimea</option>
               <option value="Scurt">Scurt — până la bărbie</option>
               <option value="Mediu">Mediu — până la umeri</option>
@@ -456,25 +423,61 @@
           </div>
           <div class="field">
             <label for="bkHairPhoto">Fotografie cu părul</label>
-            <input type="file" id="bkHairPhoto" required accept="image/jpeg,image/png,image/webp">
+            <input type="file" id="bkHairPhoto" disabled accept="image/jpeg,image/png,image/webp">
             <small class="field-help">Fotografia ajută proprietara să estimeze corect prețul. Maximum 8 MB.</small>
           </div>
         </div>
 
         <div class="field">
           <label for="bkNote">Observații (opțional)</label>
-          <textarea id="bkNote" placeholder="Detalii despre ce ți-ai dori..."></textarea>
+          <textarea id="bkNote" maxlength="500" placeholder="Detalii despre ce ți-ai dori..."></textarea>
         </div>
 
         <label class="privacy-consent" for="bkPrivacy">
           <input type="checkbox" id="bkPrivacy" required>
-          <span>Sunt de acord ca TT Beauty Lounge să prelucreze numele, numărul de telefon, fotografia părului și detaliile programării pentru estimarea prețului, înregistrarea și confirmarea acesteia. Am citit <a href="politica-confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a>.</span>
+          <span><span id="bkGuestConsent">Sunt de acord cu prelucrarea numelui, telefonului și detaliilor cererii pentru programare și confirmare.</span><span id="bkAccountConsent" class="hidden">Sunt de acord cu prelucrarea numelui, telefonului, fotografiei și detaliilor pentru estimarea prețului și confirmarea programării.</span> <a href="politica-confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a>.</span>
         </label>
 
         <button type="submit" class="btn btn-primary">Trimite cererea</button>
-        <div class="success-box" id="bkSuccess"></div>
+        <div class="success-box" id="bkSuccess" role="status" aria-live="polite"></div>
       </form>
-    </div>
+
+
+      <section class="client-auth-card" id="clientAuthCard">
+        <details id="clientAccountOptions">
+          <summary>Ai deja cont? Intră în cont</summary>
+          <div id="clientAuthLoggedOut">
+          <h3>Cont client</h3>
+          <p>Contul este opțional. Îl poți folosi pentru istoricul programărilor și notificări.</p>
+          <div class="auth-tabs"><button type="button" class="active" data-auth-mode="register">Creează cont</button><button type="button" data-auth-mode="login">Intră în cont</button></div>
+          <form id="clientAuthForm">
+            <div class="form-row" id="registerIdentityFields">
+              <div class="field"><label for="accountName">Nume și prenume</label><input id="accountName" autocomplete="name"></div>
+              <div class="field"><label for="accountPhone">Telefon</label><input id="accountPhone" type="tel" autocomplete="tel"></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label for="accountEmail">Email</label><input id="accountEmail" type="email" autocomplete="email" required></div>
+              <div class="field"><label for="accountPassword">Parolă</label><input id="accountPassword" type="password" minlength="6" autocomplete="new-password" required></div>
+            </div>
+            <button class="btn btn-primary" type="submit" id="clientAuthSubmit">Creează cont</button>
+            <p class="form-msg" id="clientAuthMessage" aria-live="polite"></p>
+          </form>
+        </div>
+        </details>
+        <div id="clientAuthLoggedIn" class="hidden">
+          <div class="account-head"><div><strong id="clientAccountName">Contul meu</strong><span id="clientAccountEmail"></span></div><button type="button" class="btn btn-ghost" id="clientLogoutBtn">Ieși</button></div>
+          <form id="siteNotificationForm" class="site-notification-form">
+            <fieldset>
+              <legend>Unde dorești notificările?</legend>
+              <label><input type="radio" name="siteNotificationChannel" value="email" checked> Email</label>
+              <label><input type="radio" name="siteNotificationChannel" value="telegram"> Telegram</label>
+            </fieldset>
+            <button type="submit" class="btn btn-ghost">Salvează notificările</button>
+            <p id="siteNotificationMessage" class="form-msg" aria-live="polite"></p>
+          </form>
+          <h4>Programările mele</h4><div id="clientBookings"><p>Se încarcă...</p></div>
+        </div>
+      </section>    </div>
   </div>
 </section>
 
@@ -518,9 +521,9 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=8"></script>
-<script src="js/account.js?v=14"></script>
-<script src="js/script.js?v=8"></script>
+<script src="js/i18n.js?v=9"></script>
+<script src="js/account.js?v=15"></script>
+<script src="js/script.js?v=9"></script>
 
 <script src="js/hero-wow.js?v=1" defer></script>\n<script src="js/gallery-wow.js?v=1" defer></script>\n</body>
 </html>

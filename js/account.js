@@ -34,12 +34,24 @@
     const rows = await response.json();
     container.innerHTML = rows.length ? rows.map(row => `<article class="client-booking"><strong>${escapeHtml(row.service)}</strong><br>${escapeHtml(row.preferred_date)} · ${escapeHtml(String(row.preferred_time).slice(0, 5))}<br>Statut: ${row.status === 'approved' ? 'Confirmată' : row.status === 'rejected' ? 'Refuzată' : 'În așteptare'}${row.quoted_price ? `<br>Preț estimat: ${escapeHtml(Number(row.quoted_price).toFixed(0))} MDL` : ''}</article>`).join('') : '<p>Nu ai încă programări.</p>';
   }
+  function setBookingMode(signedIn) {
+    $('clientAccountOptions').classList.toggle('hidden', signedIn);
+    $('bkAccountHair').classList.toggle('hidden', !signedIn);
+    $('bkAccountHair').setAttribute('aria-hidden', String(!signedIn));
+    $('bkGuestConsent').classList.toggle('hidden', signedIn);
+    $('bkAccountConsent').classList.toggle('hidden', !signedIn);
+    for (const id of ['bkHairLength', 'bkHairPhoto']) {
+      $(id).disabled = !signedIn;
+      $(id).required = signedIn;
+      if (!signedIn) $(id).value = '';
+    }
+  }
   async function showLoggedIn(session) {
     window.ttClientToken = session.access_token;
     window.ttClientUser = session.user;
     $('clientAuthLoggedOut').classList.add('hidden');
     $('clientAuthLoggedIn').classList.remove('hidden');
-    $('bookingForm').classList.remove('hidden');
+    setBookingMode(true);
     const metadata = session.user.user_metadata || {};
     $('clientAccountName').textContent = metadata.name || 'Contul meu';
     $('clientAccountEmail').textContent = session.user.email || '';
@@ -51,7 +63,7 @@
   function showLoggedOut() {
     $('clientAuthLoggedOut').classList.remove('hidden');
     $('clientAuthLoggedIn').classList.add('hidden');
-    $('bookingForm').classList.add('hidden');
+    setBookingMode(false);
   }
   function setMode(next) {
     mode = next;
@@ -64,6 +76,9 @@
     $('clientAuthMessage').textContent = '';
   }
 
+  document.addEventListener('click', event => {
+    if (event.target.closest('[data-wow-login]')) $('clientAccountOptions').open = true;
+  }, true);
   document.querySelector('.auth-tabs').addEventListener('click', event => { const button = event.target.closest('[data-auth-mode]'); if (button) setMode(button.dataset.authMode); });
   $('clientAuthForm').addEventListener('submit', async event => {
     event.preventDefault();
@@ -79,7 +94,7 @@
     if (!data.access_token) { message.textContent = 'Contul a fost creat. Verifică emailul, apoi intră în cont.'; setMode('login'); return; }
     await showLoggedIn(saveSession(data));
   });
-  $('clientLogoutBtn').addEventListener('click', () => { clearSession(); showLoggedOut(); });
+  $('clientLogoutBtn').addEventListener('click', () => { clearSession(); $('bkName').value = ''; $('bkPhone').value = ''; showLoggedOut(); });
   $('siteNotificationForm').addEventListener('submit', async event => {
     event.preventDefault();
     const message = $('siteNotificationMessage');
