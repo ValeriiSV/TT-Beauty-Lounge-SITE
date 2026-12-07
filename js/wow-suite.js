@@ -17,6 +17,7 @@ section();document.addEventListener('click',e=>{if(e.target.closest('[data-auth-
 // Moldova 2026 privacy notice
 (()=>{
   const apply=()=>{
+    if(document.getElementById('bkGuestConsent')) return;
     const consent=document.querySelector('.privacy-consent span');
     if(consent) consent.innerHTML='Am luat cunoștință de <a href="politica-confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a> și înțeleg că datele necesare programării sunt prelucrate pentru furnizarea serviciului.';
   };
