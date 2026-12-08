@@ -99,6 +99,7 @@
 <link rel="stylesheet" href="css/logo-refresh.css?v=1">
 <link rel="stylesheet" href="css/hero-wow.css?v=1">
 <link rel="stylesheet" href="css/gallery-wow.css?v=1">
+<link rel="stylesheet" href="css/client-login.css?v=1">
 </head>
 <body>
 
@@ -450,23 +451,41 @@
             <span class="account-toggle__label">Ai deja cont? Intră în cont</span>
             <svg class="account-toggle__arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
           </summary>
-          <div id="clientAuthLoggedOut">
-          <h3>Cont client</h3>
-          <p>Contul este opțional. Îl poți folosi pentru istoricul programărilor și notificări.</p>
-          <div class="auth-tabs"><button type="button" class="active" data-auth-mode="register">Creează cont</button><button type="button" data-auth-mode="login">Intră în cont</button></div>
-          <form id="clientAuthForm">
-            <div class="form-row" id="registerIdentityFields">
-              <div class="field"><label for="accountName">Nume și prenume</label><input id="accountName" autocomplete="name"></div>
-              <div class="field"><label for="accountPhone">Telefon</label><input id="accountPhone" type="tel" autocomplete="tel"></div>
+          <div id="clientAuthLoggedOut" class="tt-client-orbit">
+            <div class="tt-orbit-brand">
+              <img src="images/tt-beauty-lounge-logo-new.webp?v=4" alt="" width="48" height="48" loading="lazy">
+              <span class="tt-orbit-kicker">TT BEAUTY LOUNGE</span>
+              <h3>Cont client</h3>
+              <p>Contul este opțional. Îl poți folosi pentru istoricul programărilor și notificări.</p>
             </div>
-            <div class="form-row">
-              <div class="field"><label for="accountEmail">Email</label><input id="accountEmail" type="email" autocomplete="email" required></div>
-              <div class="field"><label for="accountPassword">Parolă</label><input id="accountPassword" type="password" minlength="6" autocomplete="new-password" required></div>
+            <div class="tt-orbit-stage">
+              <div class="tt-orbit-turn" id="ttClientAuthTurn">
+                <div class="tt-orbit-face" id="ttClientLoginFace">
+                  <form id="clientAuthForm" aria-labelledby="ttClientLoginTitle">
+                    <h4 id="ttClientLoginTitle">Intră în cont</h4>
+                    <label>Email<input id="accountEmail" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+                    <label>Parolă<input id="accountPassword" name="password" type="password" minlength="6" autocomplete="current-password" required></label>
+                    <button class="tt-orbit-submit" type="submit" id="clientAuthSubmit">Intră în cont</button>
+                    <button class="tt-orbit-text" type="button" id="siteForgotPassword">Am uitat parola</button>
+                    <button class="tt-orbit-switch" type="button" data-auth-mode="register" aria-controls="ttClientRegisterFace">Creează cont <span aria-hidden="true">↻</span></button>
+                    <p class="tt-orbit-message" id="clientAuthMessage" role="status"></p>
+                  </form>
+                </div>
+                <div class="tt-orbit-face tt-orbit-rear" id="ttClientRegisterFace" inert aria-hidden="true">
+                  <form id="clientRegisterForm" aria-labelledby="ttClientRegisterTitle">
+                    <h4 id="ttClientRegisterTitle">Creează cont</h4>
+                    <label>Nume și prenume<input id="accountName" name="name" autocomplete="name" required></label>
+                    <label>Telefon<input id="accountPhone" name="phone" type="tel" autocomplete="tel" required></label>
+                    <label>Email<input id="accountRegisterEmail" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" required></label>
+                    <label>Parolă<input id="accountRegisterPassword" name="password" type="password" minlength="6" autocomplete="new-password" required></label>
+                    <button class="tt-orbit-submit" type="submit">Creează cont</button>
+                    <button class="tt-orbit-switch" type="button" data-auth-mode="login" aria-controls="ttClientLoginFace"><span aria-hidden="true">↶</span> Înapoi la autentificare</button>
+                    <p class="tt-orbit-message" id="clientRegisterMessage" role="status"></p>
+                  </form>
+                </div>
+              </div>
             </div>
-            <button class="btn btn-primary" type="submit" id="clientAuthSubmit">Creează cont</button>
-            <p class="form-msg" id="clientAuthMessage" aria-live="polite"></p>
-          </form>
-        </div>
+          </div>
         </details>
         <div id="clientAuthLoggedIn" class="hidden">
           <div class="account-head"><div><strong id="clientAccountName">Contul meu</strong><span id="clientAccountEmail"></span></div><button type="button" class="btn btn-ghost" id="clientLogoutBtn">Ieși</button></div>
@@ -525,8 +544,8 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=10"></script>
-<script src="js/account.js?v=15"></script>
+<script src="js/i18n.js?v=11"></script>
+<script src="js/account.js?v=16"></script>
 <script src="js/script.js?v=11"></script>
 <script src="js/service-booking.js?v=1" defer></script>
 

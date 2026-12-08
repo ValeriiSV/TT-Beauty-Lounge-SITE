@@ -2,7 +2,8 @@
   const API = 'https://azfacbrdujwadnsoasnz.supabase.co';
   const KEY = 'sb_publishable_AwJd2SUhBwiL3OMaGGhkQw_j2kycR6X';
   const SESSION_KEY = 'tt_client_session';
-  let mode = 'register';
+  let mode = 'login';
+  let authBusy = false;
   const $ = id => document.getElementById(id);
   const headers = token => ({ apikey: KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' });
   const escapeHtml = value => { const element = document.createElement('div'); element.textContent = value ?? ''; return element.innerHTML; };
@@ -59,41 +60,101 @@
     $('bkPhone').value = metadata.phone || '';
     document.querySelector(`[name="siteNotificationChannel"][value="${metadata.notification_channel === 'telegram' ? 'telegram' : 'email'}"]`).checked = true;
     await loadMyBookings();
+    window.TTBeautyClub?.reload();
   }
   function showLoggedOut() {
     $('clientAuthLoggedOut').classList.remove('hidden');
     $('clientAuthLoggedIn').classList.add('hidden');
     setBookingMode(false);
   }
-  function setMode(next) {
+  function setMode(next, focus = true) {
+    if (next !== 'login' && next !== 'register') return;
+    const login = next === 'login';
+    const front = $('ttClientLoginFace');
+    const rear = $('ttClientRegisterFace');
+    const active = login ? front : rear;
+    const inactive = login ? rear : front;
+    const fromEmail = $(login ? 'accountRegisterEmail' : 'accountEmail');
+    const toEmail = $(login ? 'accountEmail' : 'accountRegisterEmail');
+    if (next !== mode && fromEmail.value && !toEmail.value) toEmail.value = fromEmail.value.trim();
+    active.inert = false;
+    active.removeAttribute('aria-hidden');
+    if (focus && next !== mode) active.querySelector('[data-auth-mode]').focus({ preventScroll: true });
+    inactive.inert = true;
+    inactive.setAttribute('aria-hidden', 'true');
+    $('ttClientAuthTurn').classList.toggle('is-flipped', !login);
     mode = next;
-    document.querySelectorAll('[data-auth-mode]').forEach(button => button.classList.toggle('active', button.dataset.authMode === mode));
-    $('registerIdentityFields').classList.toggle('hidden', mode === 'login');
-    $('accountName').required = mode === 'register';
-    $('accountPhone').required = mode === 'register';
-    $('clientAuthSubmit').textContent = mode === 'register' ? 'Creează cont' : 'Intră în cont';
-    $('accountPassword').autocomplete = mode === 'register' ? 'new-password' : 'current-password';
-    $('clientAuthMessage').textContent = '';
   }
-
-  document.addEventListener('click', event => {
-    if (event.target.closest('[data-wow-login]')) $('clientAccountOptions').open = true;
-  }, true);
-  document.querySelector('.auth-tabs').addEventListener('click', event => { const button = event.target.closest('[data-auth-mode]'); if (button) setMode(button.dataset.authMode); });
-  $('clientAuthForm').addEventListener('submit', async event => {
-    event.preventDefault();
-    const email = $('accountEmail').value.trim().toLowerCase();
-    const password = $('accountPassword').value;
-    const message = $('clientAuthMessage');
-    const endpoint = mode === 'register' ? 'signup' : 'token?grant_type=password';
-    const payload = mode === 'register' ? { email, password, data: { name: $('accountName').value.trim(), phone: $('accountPhone').value.trim(), notification_channel: 'email' } } : { email, password };
-    message.textContent = mode === 'register' ? 'Se creează contul...' : 'Se verifică datele...';
-    const response = await fetch(`${API}/auth/v1/${endpoint}`, { method: 'POST', headers: { apikey: KEY, 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-    const data = await response.json();
-    if (!response.ok) { message.textContent = data.error_description || data.msg || 'Operațiunea nu a reușit.'; return; }
-    if (!data.access_token) { message.textContent = 'Contul a fost creat. Verifică emailul, apoi intră în cont.'; setMode('login'); return; }
-    await showLoggedIn(saveSession(data));
+  const disclosure = $('clientAccountOptions');
+  disclosure.addEventListener('toggle', () => {
+    if (!disclosure.open && !authBusy) {
+      setMode('login', false);
+      $('accountPassword').value = '';
+      $('accountRegisterPassword').value = '';
+    }
   });
+  $('clientAuthLoggedOut').addEventListener('click', event => {
+    const button = event.target.closest('[data-auth-mode]');
+    if (button && !authBusy) setMode(button.dataset.authMode);
+  });
+  $('clientAuthLoggedOut').addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mode === 'register' && !authBusy) setMode('login');
+  });
+  window.ttOpenClientLogin = () => {
+    disclosure.open = true;
+    setMode('login', false);
+    disclosure.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    $('accountEmail').focus({preventScroll:true});
+  };
+  async function submitAuth(event, registration) {
+    event.preventDefault();
+    if (authBusy) return;
+    const form = event.currentTarget;
+    const email = $(registration ? 'accountRegisterEmail' : 'accountEmail').value.trim().toLowerCase();
+    const passwordField = $(registration ? 'accountRegisterPassword' : 'accountPassword');
+    const message = $(registration ? 'clientRegisterMessage' : 'clientAuthMessage');
+    const endpoint = registration ? 'signup' : 'token?grant_type=password';
+    const payload = registration ? {
+      email, password: passwordField.value,
+      data: {name: $('accountName').value.trim(), phone: $('accountPhone').value.trim(), notification_channel: 'email'}
+    } : {email, password: passwordField.value};
+    if (registration && (!payload.data.name || !payload.data.phone)) {
+      message.textContent = 'Completează numele și telefonul.';
+      return;
+    }
+    const submit = form.querySelector('[type="submit"]');
+    authBusy = submit.disabled = true;
+    message.textContent = registration ? 'Se creează contul…' : 'Se verifică datele…';
+    try {
+      const response = await fetch(`${API}/auth/v1/${endpoint}`, {method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(payload)});
+      const data = await response.json();
+      if (!response.ok) {
+        message.textContent = data.error_description || data.msg || 'Operațiunea nu a reușit.';
+        return;
+      }
+      passwordField.value = '';
+      if (registration && !data.access_token) {
+        $('accountEmail').value = email;
+        $('accountPassword').value = '';
+        $('clientAuthMessage').textContent = 'Verifică emailul pentru confirmarea contului, apoi intră în cont.';
+        message.textContent = '';
+        setMode('login', disclosure.open);
+        return;
+      }
+      if (!data.access_token || !data.user) {
+        message.textContent = 'Nu am putut deschide contul. Încearcă din nou.';
+        return;
+      }
+      message.textContent = '';
+      await showLoggedIn(saveSession(data));
+    } catch {
+      message.textContent = 'Nu am putut finaliza. Verifică conexiunea și încearcă din nou.';
+    } finally {
+      authBusy = submit.disabled = false;
+    }
+  }
+  $('clientAuthForm').addEventListener('submit', event => submitAuth(event, false));
+  $('clientRegisterForm').addEventListener('submit', event => submitAuth(event, true));
   $('clientLogoutBtn').addEventListener('click', () => { clearSession(); $('bkName').value = ''; $('bkPhone').value = ''; showLoggedOut(); });
   $('siteNotificationForm').addEventListener('submit', async event => {
     event.preventDefault();
@@ -127,8 +188,6 @@
   })();
 
   const recoveryScript = document.createElement('script');
-  recoveryScript.src = 'js/password-recovery.js?v=1';
+  recoveryScript.src = 'js/password-recovery.js?v=2';
   document.body.appendChild(recoveryScript);
 })();
-
-(function(){var l=document.createElement("link");l.rel="stylesheet";l.href="css/auth-cinematic.css?v=9";document.head.appendChild(l);var s=document.createElement("script");s.src="js/auth-cinematic.js?v=10";s.defer=true;document.body.appendChild(s)})();

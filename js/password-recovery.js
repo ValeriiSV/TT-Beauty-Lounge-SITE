@@ -57,32 +57,26 @@
     });
   }
 
-  function injectForgotButton() {
-    const form = $('clientAuthForm');
+  function bindForgotButton() {
     const email = $('accountEmail');
     const message = $('clientAuthMessage');
-    if (!form || !email || !message || $('siteForgotPassword')) return;
-    const button = document.createElement('button');
-    button.id = 'siteForgotPassword';
-    button.type = 'button';
-    button.className = 'btn btn-ghost';
-    button.textContent = 'Am uitat parola';
-    button.style.marginLeft = '8px';
-    $('clientAuthSubmit').insertAdjacentElement('afterend', button);
-    button.addEventListener('click', () => sendRecovery(email.value.trim().toLowerCase(), message));
-    const updateVisibility = () => {
-      const loginTab = document.querySelector('[data-auth-mode="login"]');
-      button.style.display = loginTab?.classList.contains('active') ? '' : 'none';
-    };
-    document.querySelector('.auth-tabs')?.addEventListener('click', () => setTimeout(updateVisibility, 0));
-    updateVisibility();
+    const button = $('siteForgotPassword');
+    if (!email || !message || !button) return;
+    button.addEventListener('click', async () => {
+      if (!email.value.trim() || !email.reportValidity()) {
+        message.textContent = 'Introdu adresa de email a contului.';
+        email.focus();
+        return;
+      }
+      button.disabled = true;
+      try { await sendRecovery(email.value.trim().toLowerCase(), message); }
+      catch { message.textContent = 'Nu am putut trimite emailul. Încearcă din nou.'; }
+      finally { button.disabled = false; }
+    });
   }
 
   if (isRecovery) showResetPassword();
-  else {
-    injectForgotButton();
-    setTimeout(injectForgotButton, 250);
-  }
+  else bindForgotButton();
 })();
 
 // TT Beauty Club WOW Suite loader
@@ -95,7 +89,7 @@
   }
   if (!document.querySelector('script[src*="wow-suite.js"]')) {
     const script = document.createElement('script');
-    script.src = 'js/wow-suite.js?v=1';
+    script.src = 'js/wow-suite.js?v=2';
     script.defer = true;
     document.body.appendChild(script);
   }
