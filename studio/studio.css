@@ -3,3 +3,5 @@
 .form .consent{display:flex;align-items:flex-start;gap:9px;font-size:.875rem;line-height:1.55}
 .form .consent input{width:18px;min-width:18px;height:18px;margin:2px 0 0;accent-color:var(--gold)}
 .form .consent a{color:var(--gold)} #result:empty{display:none}
+
+.telegram-cta{margin-top:16px;text-decoration:none}.telegram-web{display:inline-grid;place-items:center;text-decoration:none;margin-left:6px}.success textarea{width:100%;min-height:12rem;margin-top:12px;padding:10px;border-radius:12px;background:#1d1723;color:var(--ink);border:1px solid var(--line);text-align:left}.success .sticky-btn{gap:8px}

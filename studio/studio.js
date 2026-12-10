@@ -3,6 +3,7 @@ const API='https://azfacbrdujwadnsoasnz.supabase.co/rest/v1/rpc/';
 const KEY='sb_publishable_AwJd2SUhBwiL3OMaGGhkQw_j2kycR6X';
 const headers={apikey:KEY,'Content-Type':'application/json'};
 const HOME='https://ttbeautylounge.pages.dev/';
+const TELEGRAM_USER='tataru_tatiana';
 const $=(x)=>document.getElementById(x);
 const stage=$('stage'), actions=$('actions'), rail=$('rail');
 const services=[
@@ -25,7 +26,7 @@ const fmt=(date,options)=>new Intl.DateTimeFormat('ro-MD',{timeZone:'UTC',...opt
 const fullDate=x=>fmt(at(x),{weekday:'long',day:'numeric',month:'long'});
 let state=initial();
 let slotRequest;
-function initial(){return {step:1,service:null,week:0,day:0,time:null,name:'',phone:'',consent:false,slots:[],slotStatus:'idle',sending:false,slotNotice:''};}
+function initial(){return {step:1,service:null,week:0,day:0,time:null,name:'',phone:'',consent:false,slots:[],slotStatus:'idle',sending:false,slotNotice:'',telegramDraft:''};}
 const dateKey=offset=>at(offset).toISOString().slice(0,10);
 async function available(){
  slotRequest?.abort();
@@ -46,6 +47,31 @@ async function available(){
 
 const mini=()=>'<div class="mini"><img src="https://ttbeautylounge.pages.dev/images/tataru-tatiana.jpeg" alt=""><div><span>STILISTĂ</span><strong>Tatiana Tataru</strong></div></div>';
 const money=s=>s[2]+' MDL';
+function makeTelegramDraft(payload,service,day){
+ const date=fmt(at(day),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const clean=value=>String(value).replace(/[\r\n\t]+/g,' ').trim();
+ return [
+  'Bună, Tatiana! Am trimis o cerere de programare prin TT Beauty Lounge Studio.',
+  '',
+  'Nume: '+clean(payload.p_name),
+  'Telefon: '+payload.p_phone,
+  'Stilistă: Tatiana Tataru',
+  'Serviciu: '+service[0],
+  'Data: '+date,
+  'Ora: '+payload.p_time+' (Chișinău)',
+  'Durată: '+service[3],
+  'Preț orientativ: '+money(service),
+  '',
+  'Te rog să-mi confirmi dacă programarea este disponibilă. Mulțumesc!'
+ ].join('\n');
+}
+function telegramAppLink(){
+ return 'tg://resolve?'+new URLSearchParams({domain:TELEGRAM_USER,text:state.telegramDraft}).toString().replace(/\+/g,'%20');
+}
+function openTelegram(){
+ if(!state.telegramDraft)return;
+ try{window.location.assign(telegramAppLink());}catch{/* The success page keeps the manual options available. */}
+}
 function receipt(){
  const s=services[state.service];return '<div class="receipt"><div class="eyebrow">TT BEAUTY LOUNGE</div><h2>'+state.time+'</h2><dl><div><dt>Data</dt><dd>'+fullDate(state.day)+'</dd></div><div><dt>Stilistă</dt><dd>Tatiana Tataru</dd></div><div><dt>Serviciu</dt><dd>'+s[0]+'</dd></div><div><dt>Durată</dt><dd>'+s[3]+'</dd></div><div><dt>Preț orientativ</dt><dd>'+money(s)+'</dd></div></dl></div>';
 }
@@ -56,7 +82,7 @@ function cta(current){
  if(current===1)return '<button type="button" class="sticky-btn" id="next">Alege-o pe Tatiana <span>01 / 04</span></button><p class="footnote">Programare fără cont</p>';
  if(current===2)return '<button type="button" class="sticky-btn" id="next" '+(state.service===null?'disabled':'')+'>Continuă <span>'+summary+'</span></button>';
  if(current===3)return '<button type="button" class="sticky-btn" id="next" '+(!state.time||state.slotStatus!=='ready'?'disabled':'')+'>Continuă <span>'+((state.slotStatus==='ready'&&state.time)||'Alege o oră')+'</span></button>';
- if(current===4)return '<button class="sticky-btn" type="submit" form="details" '+(state.sending?'disabled':'')+'>'+(state.sending?'Se trimite…':'Trimite cererea')+' <span>04 / 04</span></button>';
+ if(current===4)return '<button class="sticky-btn" type="submit" form="details" '+(state.sending?'disabled':'')+'>'+(state.sending?'Se salvează…':'Confirmă și deschide Telegram')+' <span>04 / 04</span></button>';
  return '<button type="button" class="sticky-btn" id="next">Începe din nou</button>';
 }
 function updateCta(){
@@ -85,9 +111,9 @@ function render(move=false){
   if(state.slotStatus==='ready'&&!times.length)markup+='<p class="notice" role="status">Nu sunt ore disponibile în ziua aleasă. Încearcă altă dată.</p>';
  }
  if(n===4){
-  markup='<div class="eyebrow">ULTIMUL PAS</div><h1 tabindex="-1">Verifică programarea.</h1>'+receipt()+'<form id="details" class="form"><p class="notice">Trimiți o cerere. Salonul te va contacta pentru confirmare.</p><label>Nume complet<input id="guestName" type="text" minlength="2" maxlength="100" autocomplete="name" placeholder="Numele tău" required></label><label>Telefon<input id="guestPhone" type="tel" minlength="8" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="06XX XXX XX" required></label><label class="consent"><input type="checkbox" id="consent" required><span>Sunt de acord cu prelucrarea datelor pentru programare și confirmare. <a href="'+HOME+'politica-confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a>.</span></label><p id="result" class="notice" role="status" tabindex="-1"></p></form>';
+  markup='<div class="eyebrow">ULTIMUL PAS</div><h1 tabindex="-1">Verifică programarea.</h1>'+receipt()+'<form id="details" class="form"><p class="notice">Salvezi cererea și deschizi conversația cu Tatiana în Telegram, cu numele, telefonul și detaliile completate. Verifici mesajul și apeși Trimite în Telegram. Programarea se confirmă de salon.</p><label>Nume complet<input id="guestName" type="text" minlength="2" maxlength="100" autocomplete="name" placeholder="Numele tău" required></label><label>Telefon<input id="guestPhone" type="tel" minlength="8" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="06XX XXX XX" required></label><label class="consent"><input type="checkbox" id="consent" required><span>Sunt de acord cu prelucrarea datelor pentru programare și confirmare. <a href="'+HOME+'politica-confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a>.</span></label><p id="result" class="notice" role="status" tabindex="-1"></p></form>';
  }
- if(n===5)markup='<div class="success"><div class="check" aria-hidden="true">✓</div><div class="eyebrow">ÎN AȘTEPTAREA CONFIRMĂRII</div><h1 tabindex="-1">Cerere trimisă!</h1><p class="dim">Salonul te va contacta la numărul indicat pentru confirmare.</p>'+receipt()+'</div>';
+ if(n===5)markup='<div class="success"><div class="check" aria-hidden="true">✓</div><div class="eyebrow">ÎN AȘTEPTAREA CONFIRMĂRII</div><h1 tabindex="-1">Cerere trimisă!</h1><p class="dim">Cererea a ajuns la salon. Mesajul pentru Tatiana este pregătit, dar nu pleacă până nu apeși Trimite în Telegram.</p>'+receipt()+'<a id="openTelegram" class="sticky-btn telegram-cta">Deschide Telegram <span>@tataru_tatiana</span></a><button type="button" class="secondary" id="copyDraft">Copiază mesajul</button><a class="secondary telegram-web" href="https://t.me/tataru_tatiana" target="_blank" rel="noopener noreferrer">Deschide conversația în browser</a><textarea id="draftFallback" aria-label="Mesaj pregătit pentru copiere" readonly hidden></textarea><p class="notice" id="draftStatus" role="status"></p></div>';
  stage.innerHTML='<section class="pane">'+markup+'</section>';
  updateCta();
  stage.querySelectorAll('[data-service]').forEach(button=>button.onclick=()=>{
@@ -102,6 +128,19 @@ function render(move=false){
  stage.querySelectorAll('[data-time]').forEach(button=>button.onclick=()=>{state.time=button.dataset.time;state.slotNotice='';render();stage.querySelector('[data-time="'+state.time+'"]').focus({preventScroll:true});});
  $('play')?.addEventListener('click',()=>{const media=stage.querySelector('.media');const video=document.createElement('video');video.src='https://ttbeautylounge.pages.dev/videos/'+services[state.service][5]+'.mp4';video.setAttribute('playsinline','');video.controls=true;video.muted=true;video.setAttribute('aria-label','Lucrare TT Beauty Lounge');video.addEventListener('error',()=>{media.replaceChildren();const p=document.createElement('p');p.textContent='Clipul nu poate fi redat momentan.';media.append(p);},{once:true});media.replaceChildren(video);video.focus();video.play().catch(()=>{});});
  $('retry')?.addEventListener('click',available);
+ if(n===5&&state.telegramDraft){
+  $('openTelegram').href=telegramAppLink();
+  $('copyDraft').addEventListener('click',async ()=>{
+   const info=$('draftStatus');
+   try{
+    await navigator.clipboard.writeText(state.telegramDraft);
+    info.textContent='Mesaj copiat. Lipește-l în conversația cu Tatiana.';
+   }catch{
+    const field=$('draftFallback');field.value=state.telegramDraft;field.hidden=false;field.focus();field.select();
+    info.textContent='Selectează și copiază mesajul, apoi lipește-l în conversație.';
+   }
+  });
+ }
  if(n===4){$('guestName').value=state.name;$('guestPhone').value=state.phone;$('consent').checked=state.consent;}
  ['guestName','guestPhone'].forEach((id,i)=>$(id)?.addEventListener('input',e=>{state[i?'phone':'name']=e.target.value;e.target.setCustomValidity('');}));
  $('consent')?.addEventListener('change',e=>{state.consent=e.target.checked;});
@@ -127,7 +166,8 @@ function render(move=false){
     if(code.includes('invalid_guest_details'))throw Error('Verifică numele și numărul de telefon.');
     throw Error('Cererea nu a putut fi trimisă. Încearcă din nou.');
    }
-   state.name='';state.phone='';state.consent=false;state.sending=false;go(5);
+   state.telegramDraft=makeTelegramDraft(payload,services[state.service],state.day);
+   state.name='';state.phone='';state.consent=false;state.sending=false;go(5);openTelegram();
   }catch(err){
    status.textContent=err instanceof TypeError?'Nu am putut verifica dacă cererea a fost primită. Contactează salonul înainte de a retrimite.':err.message;
    status.focus({preventScroll:true});
