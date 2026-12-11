@@ -6,6 +6,9 @@ const HOME='https://ttbeautylounge.pages.dev/';
 const TELEGRAM_USER='tataru_tatiana';
 const $=(x)=>document.getElementById(x);
 const stage=$('stage'), actions=$('actions'), rail=$('rail');
+const pane=document.createElement('section');
+pane.className='pane';
+stage.replaceChildren(pane);
 const services=[
  ['Tunsori dame','Tunsoare adaptată formei feței și stilului tău.','200–500','1 h','tunsori-dame'],
  ['Breton','Corectare sau realizare.','50','10 min','breton'],
@@ -28,11 +31,11 @@ let state=initial();
 let slotRequest;
 function initial(){return {step:1,service:null,week:0,day:0,time:null,name:'',phone:'',consent:false,slots:[],slotStatus:'idle',sending:false,slotNotice:'',telegramDraft:''};}
 const dateKey=offset=>at(offset).toISOString().slice(0,10);
-async function available(){
+async function available(direction=''){
  slotRequest?.abort();
  const controller=new AbortController(); slotRequest=controller;
  const service=services[state.service][0],day=state.day;
- state.slotStatus='loading';state.slots=[];render();
+ state.slotStatus='loading';state.slots=[];render(Boolean(direction),direction);
  try{
   const r=await fetch(API+'available_appointment_slots',{method:'POST',headers,body:JSON.stringify({p_date:dateKey(day),p_service:service}),signal:controller.signal});
   if(!r.ok)throw Error('availability');
@@ -75,8 +78,22 @@ function openTelegram(){
 function receipt(){
  const s=services[state.service];return '<div class="receipt"><div class="eyebrow">TT BEAUTY LOUNGE</div><h2>'+state.time+'</h2><dl><div><dt>Data</dt><dd>'+fullDate(state.day)+'</dd></div><div><dt>Stilistă</dt><dd>Tatiana Tataru</dd></div><div><dt>Serviciu</dt><dd>'+s[0]+'</dd></div><div><dt>Durată</dt><dd>'+s[3]+'</dd></div><div><dt>Preț orientativ</dt><dd>'+money(s)+'</dd></div></dl></div>';
 }
-function reset(){slotRequest?.abort();state=initial();render(true);}
-function go(step){if(state.sending)return;if(step!==3)slotRequest?.abort();state.step=step;if(step===3)available();render(true);}
+function reset(){slotRequest?.abort();state=initial();render(true,'backward');}
+function go(step){
+ if(state.sending||step===state.step)return;
+ const direction=step===5?'complete':step>state.step?'forward':'backward';
+ if(step!==3)slotRequest?.abort();
+ state.step=step;
+ if(step===3){void available(direction);return;}
+ render(true,direction);
+}
+function animateStep(direction){
+ if(!direction||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ // The pane persists across data refreshes, so a quick result won't interrupt the slide.
+ pane.removeAttribute('data-motion');
+ void pane.offsetWidth;
+ pane.dataset.motion=direction;
+}
 function cta(current){
  const summary=state.service===null?'':money(services[state.service]);
  if(current===1)return '<button type="button" class="sticky-btn" id="next">Alege-o pe Tatiana <span>01 / 04</span></button><p class="footnote">Programare fără cont</p>';
@@ -89,10 +106,11 @@ function updateCta(){
  actions.innerHTML=cta(state.step);
  $('next')?.addEventListener('click',()=>state.step===5?reset():go(state.step+1));
 }
-function render(move=false){
+function render(move=false,direction=''){
  const n=state.step;
  rail.hidden=n===5;
- $('stepLabel').textContent='PASUL '+Math.min(n,4)+' / 4';
+ const progressText='PASUL '+Math.min(n,4)+' / 4';
+ if($('stepLabel').textContent!==progressText)$('stepLabel').textContent=progressText;
  $('back').disabled=n===1||state.sending;
  Array.from($('segments').children).forEach((e,i)=>e.className=i+1===n?'current':i+1<n?'past':'');
  let markup='';
@@ -114,7 +132,8 @@ function render(move=false){
   markup='<div class="eyebrow">ULTIMUL PAS</div><h1 tabindex="-1">Verifică programarea.</h1>'+receipt()+'<form id="details" class="form"><p class="notice">Salvezi cererea și deschizi conversația cu Tatiana în Telegram, cu numele, telefonul și detaliile completate. Verifici mesajul și apeși Trimite în Telegram. Programarea se confirmă de salon.</p><label>Nume complet<input id="guestName" type="text" minlength="2" maxlength="100" autocomplete="name" placeholder="Numele tău" required></label><label>Telefon<input id="guestPhone" type="tel" minlength="8" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="06XX XXX XX" required></label><label class="consent"><input type="checkbox" id="consent" required><span>Sunt de acord cu prelucrarea datelor pentru programare și confirmare. <a href="'+HOME+'politica-confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a>.</span></label><p id="result" class="notice" role="status" tabindex="-1"></p></form>';
  }
  if(n===5)markup='<div class="success"><div class="check" aria-hidden="true">✓</div><div class="eyebrow">ÎN AȘTEPTAREA CONFIRMĂRII</div><h1 tabindex="-1">Cerere trimisă!</h1><p class="dim">Cererea a ajuns la salon. Mesajul pentru Tatiana este pregătit, dar nu pleacă până nu apeși Trimite în Telegram.</p>'+receipt()+'<a id="openTelegram" class="sticky-btn telegram-cta">Deschide Telegram <span>@tataru_tatiana</span></a><button type="button" class="secondary" id="copyDraft">Copiază mesajul</button><a class="secondary telegram-web" href="https://t.me/tataru_tatiana" target="_blank" rel="noopener noreferrer">Deschide conversația în browser</a><textarea id="draftFallback" aria-label="Mesaj pregătit pentru copiere" readonly hidden></textarea><p class="notice" id="draftStatus" role="status"></p></div>';
- stage.innerHTML='<section class="pane">'+markup+'</section>';
+ pane.innerHTML=markup;
+ animateStep(direction);
  updateCta();
  stage.querySelectorAll('[data-service]').forEach(button=>button.onclick=()=>{
   const selected=Number(button.dataset.service);if(state.service!==selected){state.service=selected;state.time=null;}
@@ -127,7 +146,7 @@ function render(move=false){
  stage.querySelectorAll('[data-day]').forEach(button=>button.onclick=()=>{if(state.day!==Number(button.dataset.day)){state.day=Number(button.dataset.day);state.time=null;state.slotNotice='';available();}stage.querySelector('[data-day="'+state.day+'"]').focus({preventScroll:true});});
  stage.querySelectorAll('[data-time]').forEach(button=>button.onclick=()=>{state.time=button.dataset.time;state.slotNotice='';render();stage.querySelector('[data-time="'+state.time+'"]').focus({preventScroll:true});});
  $('play')?.addEventListener('click',()=>{const media=stage.querySelector('.media');const video=document.createElement('video');video.src='https://ttbeautylounge.pages.dev/videos/'+services[state.service][5]+'.mp4';video.setAttribute('playsinline','');video.controls=true;video.muted=true;video.setAttribute('aria-label','Lucrare TT Beauty Lounge');video.addEventListener('error',()=>{media.replaceChildren();const p=document.createElement('p');p.textContent='Clipul nu poate fi redat momentan.';media.append(p);},{once:true});media.replaceChildren(video);video.focus();video.play().catch(()=>{});});
- $('retry')?.addEventListener('click',available);
+ $('retry')?.addEventListener('click',()=>available());
  if(n===5&&state.telegramDraft){
   $('openTelegram').href=telegramAppLink();
   $('copyDraft').addEventListener('click',async ()=>{
