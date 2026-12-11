@@ -28,14 +28,17 @@ const at=offset=>new Date(base.getTime()+offset*86400000);
 const fmt=(date,options)=>new Intl.DateTimeFormat('ro-MD',{timeZone:'UTC',...options}).format(date);
 const fullDate=x=>fmt(at(x),{weekday:'long',day:'numeric',month:'long'});
 let state=initial();
-let slotRequest;
+let slotRequest, foldGhost;
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const shouldAnimate=()=>!reduceMotion.matches;
 function initial(){return {step:1,service:null,week:0,day:0,time:null,name:'',phone:'',consent:false,slots:[],slotStatus:'idle',sending:false,slotNotice:'',telegramDraft:''};}
 const dateKey=offset=>at(offset).toISOString().slice(0,10);
-async function available(direction=''){
+async function available(direction='',animateDates=false){
  slotRequest?.abort();
  const controller=new AbortController(); slotRequest=controller;
  const service=services[state.service][0],day=state.day;
- state.slotStatus='loading';state.slots=[];render(Boolean(direction),direction);
+ state.slotStatus='loading';state.slots=[];
+ render(Boolean(direction),direction,animateDates||Boolean(direction));
  try{
   const r=await fetch(API+'available_appointment_slots',{method:'POST',headers,body:JSON.stringify({p_date:dateKey(day),p_service:service}),signal:controller.signal});
   if(!r.ok)throw Error('availability');
@@ -45,7 +48,8 @@ async function available(direction=''){
   if(!state.slots.includes(state.time))state.time=null;
   state.slotStatus='ready';
  }catch{if(slotRequest!==controller||controller.signal.aborted||state.step!==3)return;state.slotStatus='error';state.time=null;}
- render();
+ renderSlots();
+ updateCta();
 }
 
 const mini=()=>'<div class="mini"><img src="https://ttbeautylounge.pages.dev/images/tataru-tatiana.jpeg" alt=""><div><span>STILISTĂ</span><strong>Tatiana Tataru</strong></div></div>';
@@ -87,12 +91,73 @@ function go(step){
  if(step===3){void available(direction);return;}
  render(true,direction);
 }
-function animateStep(direction){
- if(!direction||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- // The pane persists across data refreshes, so a quick result won't interrupt the slide.
+function prepareFold(direction){
+ if(!direction)return;
+ foldGhost?.remove();
+ foldGhost=null;
  pane.removeAttribute('data-motion');
+ if(!shouldAnimate()||direction==='complete'||!pane.childElementCount)return;
+ const ghost=pane.cloneNode(true);
+ ghost.className='fold-ghost';
+ ghost.dataset.fold=direction;
+ ghost.setAttribute('aria-hidden','true');
+ ghost.inert=true;
+ // The old face is decorative. Never duplicate control IDs, video sources or draft data.
+ ghost.querySelectorAll('video,textarea').forEach(el=>el.remove());
+ ghost.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'));
+ ghost.querySelectorAll('input').forEach(el=>{el.value='';el.checked=false;});
+ ghost.querySelectorAll('a').forEach(el=>el.removeAttribute('href'));
+ ghost.querySelectorAll('form, label').forEach(el=>{el.removeAttribute('action');el.removeAttribute('for');});
+ ghost.style.left=pane.offsetLeft+'px';
+ ghost.style.top=pane.offsetTop+'px';
+ ghost.style.width=pane.offsetWidth+'px';
+ ghost.style.height=pane.offsetHeight+'px';
+ stage.append(ghost);
+ foldGhost=ghost;
+ const clear=()=>{ghost.remove();if(foldGhost===ghost)foldGhost=null;};
+ ghost.addEventListener('animationend',clear,{once:true});
+ setTimeout(clear,560);
+}
+function animateStep(direction){
+ if(!direction||!shouldAnimate())return;
  void pane.offsetWidth;
  pane.dataset.motion=direction;
+}
+function animateSlices(selector,kind,stagger=0){
+ if(!shouldAnimate())return;
+ const steps=Array.from(pane.querySelectorAll(selector));
+ steps.forEach((el,index)=>{
+  el.removeAttribute('data-slice');
+  el.style.setProperty('--slice-delay',Math.min(index,9)*stagger+'ms');
+ });
+ if(!steps.length)return;
+ void pane.offsetWidth;
+ steps.forEach(el=>el.dataset.slice=kind);
+}
+function renderSlots(){
+ const target=pane.querySelector('#slotContent');
+ if(!target)return;
+ let markup=state.slotNotice?'<p class="notice" role="status">'+state.slotNotice+'</p>':'';
+ const times=state.slots;
+ for(const group of ['Dimineață','După-amiază']){
+  const entries=times.filter(t=>group==='Dimineață'?t<'12:00':t>='12:00');
+  if(entries.length)markup+='<div class="slot-group"><div class="eyebrow">'+group+'</div><div class="times">'+entries.map(t=>'<button type="button" class="time-btn" data-time="'+t+'" aria-pressed="'+(t===state.time)+'">'+t+'</button>').join('')+'</div></div>';
+ }
+ if(state.slotStatus==='loading')markup+='<p class="notice" role="status">Verificăm orele disponibile…</p>';
+ if(state.slotStatus==='error')markup+='<p class="notice" role="status">Nu putem încărca orele momentan.</p><button id="retry" type="button" class="secondary">Încearcă din nou</button>';
+ if(state.slotStatus==='ready'&&!times.length)markup+='<p class="notice" role="status">Nu sunt ore disponibile în ziua aleasă. Încearcă altă dată.</p>';
+ target.innerHTML=markup;
+ const buttons=Array.from(target.querySelectorAll('[data-time]'));
+ for(const button of buttons)button.onclick=()=>{
+  state.time=button.dataset.time;
+  state.slotNotice='';
+  target.querySelector('[role="status"]')?.remove();
+  for(const hour of buttons)hour.setAttribute('aria-pressed',String(hour===button));
+  animateSlices('.time-btn[aria-pressed="true"]','picked');
+  updateCta();
+ };
+ target.querySelector('#retry')?.addEventListener('click',()=>available());
+ if(state.slotStatus==='ready')animateSlices('#slotContent .time-btn','hour',23);
 }
 function cta(current){
  const summary=state.service===null?'':money(services[state.service]);
@@ -106,7 +171,8 @@ function updateCta(){
  actions.innerHTML=cta(state.step);
  $('next')?.addEventListener('click',()=>state.step===5?reset():go(state.step+1));
 }
-function render(move=false,direction=''){
+function render(move=false,direction='',animateDates=false){
+ prepareFold(direction);
  const n=state.step;
  rail.hidden=n===5;
  const progressText='PASUL '+Math.min(n,4)+' / 4';
@@ -118,15 +184,7 @@ function render(move=false,direction=''){
  if(n===2)markup=mini()+'<div class="eyebrow">SERVICII STUDIO</div><h1 tabindex="-1">Alege serviciul.</h1><p class="dim">Deschide un card pentru a vedea detaliile.</p><div class="services">'+services.map((s,i)=>'<div class="service '+(state.service===i?'selected':'')+'"><button type="button" class="service-btn" data-service="'+i+'" aria-expanded="'+(state.service===i)+'"><i class="radio" aria-hidden="true"></i><span><strong>'+s[0]+'</strong><small>'+s[1]+'</small></span><span class="price">'+money(s)+'<small>'+s[3]+'</small></span></button>'+(state.service===i?'<div class="media"><img src="https://ttbeautylounge.pages.dev/images/service-'+s[4]+'.jpg" alt="">'+(s[5]?'<button type="button" id="play">▶ Vezi lucrarea</button>':'')+'</div>':'')+'</div>').join('')+'</div>';
  if(n===3){
   markup=mini()+'<div class="eyebrow">CALENDAR STUDIO</div><h1 tabindex="-1">Când vii?</h1><p class="notice">Alege o zi și o oră din agenda salonului.</p><div class="week"><button type="button" data-week="-1" aria-label="Săptămâna anterioară" '+(state.week===0?'disabled':'')+'>‹</button><strong>'+fmt(at(state.week*7),{month:'long',year:'numeric'})+'</strong><button type="button" data-week="1" aria-label="Săptămâna următoare" '+(state.week===25?'disabled':'')+'>›</button></div><div class="days">'+Array.from({length:7},(_,i)=>{const x=state.week*7+i;return '<button type="button" class="date-btn" data-day="'+x+'" aria-label="'+fullDate(x)+'" aria-pressed="'+(x===state.day)+'" '+(x>180?'disabled':'')+'><small>'+fmt(at(x),{weekday:'short'}).replace('.','')+'</small><strong>'+at(x).getUTCDate()+'</strong></button>';}).join('')+'</div>';
-  if(state.slotNotice)markup+='<p class="notice" role="status">'+state.slotNotice+'</p>';
-  const times=state.slots;
-  for(const group of ['Dimineață','După-amiază']){
-   const available=times.filter(t=>group==='Dimineață'?t<'12:00':t>='12:00');
-   if(available.length)markup+='<div class="slot-group"><div class="eyebrow">'+group+'</div><div class="times">'+available.map(t=>'<button type="button" class="time-btn" data-time="'+t+'" aria-pressed="'+(t===state.time)+'">'+t+'</button>').join('')+'</div></div>';
-  }
-  if(state.slotStatus==='loading')markup+='<p class="notice" role="status">Verificăm orele disponibile…</p>';
-  if(state.slotStatus==='error')markup+='<p class="notice" role="status">Nu putem încărca orele momentan.</p><button id="retry" type="button" class="secondary">Încearcă din nou</button>';
-  if(state.slotStatus==='ready'&&!times.length)markup+='<p class="notice" role="status">Nu sunt ore disponibile în ziua aleasă. Încearcă altă dată.</p>';
+  markup+='<div id="slotContent"></div>';
  }
  if(n===4){
   markup='<div class="eyebrow">ULTIMUL PAS</div><h1 tabindex="-1">Verifică programarea.</h1>'+receipt()+'<form id="details" class="form"><p class="notice">Salvezi cererea și deschizi conversația cu Tatiana în Telegram, cu numele, telefonul și detaliile completate. Verifici mesajul și apeși Trimite în Telegram. Programarea se confirmă de salon.</p><label>Nume complet<input id="guestName" type="text" minlength="2" maxlength="100" autocomplete="name" placeholder="Numele tău" required></label><label>Telefon<input id="guestPhone" type="tel" minlength="8" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="06XX XXX XX" required></label><label class="consent"><input type="checkbox" id="consent" required><span>Sunt de acord cu prelucrarea datelor pentru programare și confirmare. <a href="'+HOME+'politica-confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a>.</span></label><p id="result" class="notice" role="status" tabindex="-1"></p></form>';
@@ -134,19 +192,21 @@ function render(move=false,direction=''){
  if(n===5)markup='<div class="success"><div class="check" aria-hidden="true">✓</div><div class="eyebrow">ÎN AȘTEPTAREA CONFIRMĂRII</div><h1 tabindex="-1">Cerere trimisă!</h1><p class="dim">Cererea a ajuns la salon. Mesajul pentru Tatiana este pregătit, dar nu pleacă până nu apeși Trimite în Telegram.</p>'+receipt()+'<a id="openTelegram" class="sticky-btn telegram-cta">Deschide Telegram <span>@tataru_tatiana</span></a><button type="button" class="secondary" id="copyDraft">Copiază mesajul</button><a class="secondary telegram-web" href="https://t.me/tataru_tatiana" target="_blank" rel="noopener noreferrer">Deschide conversația în browser</a><textarea id="draftFallback" aria-label="Mesaj pregătit pentru copiere" readonly hidden></textarea><p class="notice" id="draftStatus" role="status"></p></div>';
  pane.innerHTML=markup;
  animateStep(direction);
+ if(n===3){
+  if(animateDates)animateSlices('.days .date-btn:not(:disabled)','day',20);
+  renderSlots();
+ }
  updateCta();
- stage.querySelectorAll('[data-service]').forEach(button=>button.onclick=()=>{
+ pane.querySelectorAll('[data-service]').forEach(button=>button.onclick=()=>{
   const selected=Number(button.dataset.service);if(state.service!==selected){state.service=selected;state.time=null;}
-  render();const focus=stage.querySelector('[data-service="'+selected+'"]');focus.focus({preventScroll:true});focus.scrollIntoView({block:'nearest'});
+  render();const focus=pane.querySelector('[data-service="'+selected+'"]');focus.focus({preventScroll:true});focus.scrollIntoView({block:'nearest'});
  });
- stage.querySelectorAll('[data-week]').forEach(button=>button.onclick=()=>{
-  state.week+=Number(button.dataset.week);state.day=state.week*7;state.time=null;state.slotNotice='';available();
-  (stage.querySelector('[data-week="'+button.dataset.week+'"]:not(:disabled)')||stage.querySelector('.date-btn')).focus({preventScroll:true});
+ pane.querySelectorAll('[data-week]').forEach(button=>button.onclick=()=>{
+  state.week+=Number(button.dataset.week);state.day=state.week*7;state.time=null;state.slotNotice='';available('',true);
+  (pane.querySelector('[data-week="'+button.dataset.week+'"]:not(:disabled)')||pane.querySelector('.date-btn')).focus({preventScroll:true});
  });
- stage.querySelectorAll('[data-day]').forEach(button=>button.onclick=()=>{if(state.day!==Number(button.dataset.day)){state.day=Number(button.dataset.day);state.time=null;state.slotNotice='';available();}stage.querySelector('[data-day="'+state.day+'"]').focus({preventScroll:true});});
- stage.querySelectorAll('[data-time]').forEach(button=>button.onclick=()=>{state.time=button.dataset.time;state.slotNotice='';render();stage.querySelector('[data-time="'+state.time+'"]').focus({preventScroll:true});});
- $('play')?.addEventListener('click',()=>{const media=stage.querySelector('.media');const video=document.createElement('video');video.src='https://ttbeautylounge.pages.dev/videos/'+services[state.service][5]+'.mp4';video.setAttribute('playsinline','');video.controls=true;video.muted=true;video.setAttribute('aria-label','Lucrare TT Beauty Lounge');video.addEventListener('error',()=>{media.replaceChildren();const p=document.createElement('p');p.textContent='Clipul nu poate fi redat momentan.';media.append(p);},{once:true});media.replaceChildren(video);video.focus();video.play().catch(()=>{});});
- $('retry')?.addEventListener('click',()=>available());
+ pane.querySelectorAll('[data-day]').forEach(button=>button.onclick=()=>{if(state.day!==Number(button.dataset.day)){state.day=Number(button.dataset.day);state.time=null;state.slotNotice='';available('',true);}else animateSlices('.date-btn[aria-pressed="true"]','picked');pane.querySelector('[data-day="'+state.day+'"]').focus({preventScroll:true});});
+ $('play')?.addEventListener('click',()=>{const media=pane.querySelector('.media');const video=document.createElement('video');video.src='https://ttbeautylounge.pages.dev/videos/'+services[state.service][5]+'.mp4';video.setAttribute('playsinline','');video.controls=true;video.muted=true;video.setAttribute('aria-label','Lucrare TT Beauty Lounge');video.addEventListener('error',()=>{media.replaceChildren();const p=document.createElement('p');p.textContent='Clipul nu poate fi redat momentan.';media.append(p);},{once:true});media.replaceChildren(video);video.focus();video.play().catch(()=>{});});
  if(n===5&&state.telegramDraft){
   $('openTelegram').href=telegramAppLink();
   $('copyDraft').addEventListener('click',async ()=>{
@@ -195,7 +255,7 @@ function render(move=false,direction=''){
    if(state.step===4){$('back').disabled=false;resultForm.querySelectorAll('input').forEach(i=>i.disabled=false);updateCta();}
   }
  });
- if(move){window.scrollTo(0,0);stage.querySelector('h1')?.focus({preventScroll:true});}
+ if(move){window.scrollTo(0,0);pane.querySelector('h1')?.focus({preventScroll:true});}
 }
 $('back').addEventListener('click',()=>{if(state.step>1&&state.step<5)go(state.step-1);});
 render();

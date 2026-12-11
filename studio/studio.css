@@ -6,11 +6,29 @@
 
 .telegram-cta{margin-top:16px;text-decoration:none}.telegram-web{display:inline-grid;place-items:center;text-decoration:none;margin-left:6px}.success textarea{width:100%;min-height:12rem;margin-top:12px;padding:10px;border-radius:12px;background:#1d1723;color:var(--ink);border:1px solid var(--line);text-align:left}.success .sticky-btn{gap:8px}
 
-/* Page movement runs only on navigation; loading slots and selecting options stay still. */
-.pane[data-motion="forward"]{--studio-step-offset:24px;animation:studio-step-slide .36s cubic-bezier(.18,.75,.24,1) both}
-.pane[data-motion="backward"]{--studio-step-offset:-24px;animation:studio-step-slide .33s cubic-bezier(.18,.75,.24,1) both}
-.pane[data-motion="complete"]{animation:studio-step-complete .35s cubic-bezier(.18,.75,.24,1) both}
-@keyframes studio-step-slide{from{opacity:.36;transform:translate3d(var(--studio-step-offset),0,0)}to{opacity:1;transform:none}}
-@keyframes studio-step-complete{from{opacity:.45;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Two faces share one perspective. The real pane remains the only interactive one. */
+#stage{position:relative;perspective:1050px;perspective-origin:50% 35%}
+#stage>.pane{position:relative;z-index:2;backface-visibility:hidden}
+#stage>.fold-ghost{position:absolute;z-index:1;pointer-events:none;overflow:hidden;backface-visibility:hidden;border-radius:18px;background:linear-gradient(120deg,#332133,#241927 62%,#392334);box-shadow:inset 1px 0 #ffe6ba38,0 15px 34px #0d071670}
+.fold-ghost[data-fold="forward"]{--fold-angle:-88deg;transform-origin:0 50%}
+.fold-ghost[data-fold="backward"]{--fold-angle:88deg;transform-origin:100% 50%}
+.fold-ghost[data-fold]{animation:studio-page-out .37s cubic-bezier(.4,0,.42,1) both}
+.pane[data-motion="forward"]{--turn-angle:83deg;transform-origin:0 50%}
+.pane[data-motion="backward"]{--turn-angle:-83deg;transform-origin:100% 50%}
+.pane[data-motion="forward"],.pane[data-motion="backward"]{animation:studio-page-in .49s cubic-bezier(.2,.72,.24,1) both}
+.pane[data-motion="complete"]{animation:studio-complete .34s ease-out both}
+@keyframes studio-page-out{0%{opacity:1;transform:rotateY(0deg)}65%{opacity:.73}100%{opacity:0;transform:rotateY(var(--fold-angle))}}
+@keyframes studio-page-in{0%,16%{opacity:0;transform:rotateY(var(--turn-angle))}41%{opacity:.78}100%{opacity:1;transform:none}}
+@keyframes studio-complete{from{opacity:.5;transform:scale(.97)}to{opacity:1;transform:none}}
 .segments i{transition:background-color .25s ease,box-shadow .25s ease}
-@media(prefers-reduced-motion:reduce){.pane[data-motion]{animation:none!important}.segments i{transition:none}}
+.days,.times{perspective:600px}
+.date-btn,.time-btn{backface-visibility:hidden;transition:background-color .23s ease,border-color .23s ease,box-shadow .23s ease}
+.date-btn[aria-pressed="true"],.time-btn[aria-pressed="true"]{border-color:#ffe7b5;box-shadow:0 5px 12px #0c071e6e,inset 0 1px #fff4d6}
+[data-slice="day"]{transform-origin:center bottom;animation:studio-day-slice .44s cubic-bezier(.24,.74,.28,1) var(--slice-delay,0ms) both}
+[data-slice="hour"]{transform-origin:left center;animation:studio-hour-slice .38s cubic-bezier(.23,.74,.3,1) var(--slice-delay,0ms) both}
+[data-slice="picked"]{animation:studio-slice-picked .36s ease-out both}
+@keyframes studio-day-slice{from{opacity:.22;transform:rotateX(-61deg) translateY(5px)}to{opacity:1;transform:none}}
+@keyframes studio-hour-slice{from{opacity:.12;transform:rotateY(-71deg) translateZ(8px)}to{opacity:1;transform:none}}
+@keyframes studio-slice-picked{0%{transform:none}36%{transform:rotateY(-29deg) translateZ(14px)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.fold-ghost{display:none!important}.pane[data-motion],[data-slice]{animation:none!important}.segments i,.date-btn,.time-btn{transition:none}}
