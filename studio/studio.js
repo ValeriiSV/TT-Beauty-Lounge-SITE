@@ -26,7 +26,7 @@ const parts=Object.fromEntries(tz.formatToParts(new Date()).map(x=>[x.type,x.val
 const base=new Date(parts.year+'-'+parts.month+'-'+parts.day+'T12:00:00Z');
 const at=offset=>new Date(base.getTime()+offset*86400000);
 const fmt=(date,options)=>new Intl.DateTimeFormat('ro-MD',{timeZone:'UTC',...options}).format(date);
-const fullDate=x=>fmt(at(x),{weekday:'long',day:'numeric',month:'long'});
+const fullDate=x=>dateKey(x).split('-').reverse().join('.');
 let state=initial();
 let slotRequest, foldGhost;
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -55,7 +55,7 @@ async function available(direction='',animateDates=false){
 const mini=()=>'<div class="mini"><img src="https://ttbeautylounge.pages.dev/images/tataru-tatiana.jpeg" alt=""><div><span>STILISTĂ</span><strong>Tatiana Tataru</strong></div></div>';
 const money=s=>s[2]+' MDL';
 function makeTelegramDraft(payload,service,day){
- const date=fmt(at(day),{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const date=fullDate(day);
  const clean=value=>String(value).replace(/[\r\n\t]+/g,' ').trim();
  return [
   'Bună, Tatiana! Am trimis o cerere de programare prin TT Beauty Lounge Studio.',
@@ -184,7 +184,7 @@ function render(move=false,direction='',animateDates=false){
  if(n===2)markup=mini()+'<div class="eyebrow">SERVICII STUDIO</div><h1 tabindex="-1">Alege serviciul.</h1><p class="dim">Deschide un card pentru a vedea detaliile.</p><div class="services">'+services.map((s,i)=>'<div class="service '+(state.service===i?'selected':'')+'"><button type="button" class="service-btn" data-service="'+i+'" aria-expanded="'+(state.service===i)+'"><i class="radio" aria-hidden="true"></i><span><strong>'+s[0]+'</strong><small>'+s[1]+'</small></span><span class="price">'+money(s)+'<small>'+s[3]+'</small></span></button>'+(state.service===i?'<div class="media"><img src="https://ttbeautylounge.pages.dev/images/service-'+s[4]+'.jpg" alt="">'+(s[5]?'<button type="button" id="play">▶ Vezi lucrarea</button>':'')+'</div>':'')+'</div>').join('')+'</div>';
  if(n===3){
   markup=mini()+'<div class="eyebrow">CALENDAR STUDIO</div><h1 tabindex="-1">Când vii?</h1><p class="notice">Alege o zi și o oră din agenda salonului.</p><div class="week"><button type="button" data-week="-1" aria-label="Săptămâna anterioară" '+(state.week===0?'disabled':'')+'>‹</button><strong>'+fmt(at(state.week*7),{month:'long',year:'numeric'})+'</strong><button type="button" data-week="1" aria-label="Săptămâna următoare" '+(state.week===25?'disabled':'')+'>›</button></div><div class="days">'+Array.from({length:7},(_,i)=>{const x=state.week*7+i;return '<button type="button" class="date-btn" data-day="'+x+'" aria-label="'+fullDate(x)+'" aria-pressed="'+(x===state.day)+'" '+(x>180?'disabled':'')+'><small>'+fmt(at(x),{weekday:'short'}).replace('.','')+'</small><strong>'+at(x).getUTCDate()+'</strong></button>';}).join('')+'</div>';
-  markup+='<div id="slotContent"></div>';
+  markup+='<p class="selected-date">Data aleasă: <strong>'+fullDate(state.day)+'</strong></p><div id="slotContent"></div>';
  }
  if(n===4){
   markup='<div class="eyebrow">ULTIMUL PAS</div><h1 tabindex="-1">Verifică programarea.</h1>'+receipt()+'<form id="details" class="form"><p class="notice">Salvezi cererea și deschizi conversația cu Tatiana în Telegram, cu numele, telefonul și detaliile completate. Verifici mesajul și apeși Trimite în Telegram. Programarea se confirmă de salon.</p><label>Nume complet<input id="guestName" type="text" minlength="2" maxlength="100" autocomplete="name" placeholder="Numele tău" required></label><label>Telefon<input id="guestPhone" type="tel" minlength="8" maxlength="30" inputmode="tel" autocomplete="tel" placeholder="06XX XXX XX" required></label><label class="consent"><input type="checkbox" id="consent" required><span>Sunt de acord cu prelucrarea datelor pentru programare și confirmare. <a href="'+HOME+'politica-confidentialitate.html" target="_blank" rel="noopener">Politica de confidențialitate</a>.</span></label><p id="result" class="notice" role="status" tabindex="-1"></p></form>';

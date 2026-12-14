@@ -33,7 +33,7 @@
     const response = await fetch(`${API}/rest/v1/appointments?select=id,service,preferred_date,preferred_time,status,quoted_price&client_user_id=eq.${window.ttClientUser.id}&order=created_at.desc`, { headers: headers(window.ttClientToken) });
     if (!response.ok) { container.innerHTML = '<p>Programările nu au putut fi încărcate.</p>'; return; }
     const rows = await response.json();
-    container.innerHTML = rows.length ? rows.map(row => `<article class="client-booking"><strong>${escapeHtml(row.service)}</strong><br>${escapeHtml(row.preferred_date)} · ${escapeHtml(String(row.preferred_time).slice(0, 5))}<br>Statut: ${row.status === 'approved' ? 'Confirmată' : row.status === 'rejected' ? 'Refuzată' : 'În așteptare'}${row.quoted_price ? `<br>Preț estimat: ${escapeHtml(Number(row.quoted_price).toFixed(0))} MDL` : ''}</article>`).join('') : '<p>Nu ai încă programări.</p>';
+    container.innerHTML = rows.length ? rows.map(row => `<article class="client-booking"><strong>${escapeHtml(row.service)}</strong><br>${escapeHtml(ttBookingDate.format(row.preferred_date))} · ${escapeHtml(String(row.preferred_time).slice(0, 5))}<br>Statut: ${row.status === 'approved' ? 'Confirmată' : row.status === 'rejected' ? 'Refuzată' : 'În așteptare'}${row.quoted_price ? `<br>Preț estimat: ${escapeHtml(Number(row.quoted_price).toFixed(0))} MDL` : ''}</article>`).join('') : '<p>Nu ai încă programări.</p>';
   }
   function setBookingMode(signedIn) {
     $('clientAccountOptions').classList.toggle('hidden', signedIn);

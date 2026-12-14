@@ -55,7 +55,7 @@
         state.status.textContent = 'Nu există ore libere în această zi';
         return;
       }
-      state.date.value = date;
+      ttBookingDate.set(state.date, date);
       state.status.textContent = date === requestedDate
         ? 'Alege o oră ca să continui programarea.'
         : 'Prima zi cu ore libere.';
@@ -85,7 +85,7 @@
     buttons.forEach(button => { button.disabled = true; });
     state.status.textContent = 'Verificăm orele disponibile...';
     bookingService.value = state.service;
-    bookingDate.value = date;
+    ttBookingDate.set(bookingDate, date);
     try {
       const result = await loadAvailableSlots();
       if (version !== handoffVersion || current !== state
@@ -139,7 +139,7 @@
     panel.hidden = true;
     panel.setAttribute('role', 'group');
     panel.setAttribute('aria-labelledby', heading.id);
-    panel.innerHTML = '<label>Alege ziua</label><input type="date" class="svc-book-date" required><p class="svc-book-status" role="status"></p><div class="svc-slots"></div><button type="button" class="svc-retry" hidden>Încearcă din nou</button>';
+    panel.innerHTML = '<label>Alege ziua</label><input type="date" class="svc-book-date" data-tt-date required><p class="svc-book-status" role="status"></p><div class="svc-slots"></div><button type="button" class="svc-retry" hidden>Încearcă din nou</button>';
     const date = panel.querySelector('input');
     date.id = id + '-date';
     panel.querySelector('label').htmlFor = date.id;
@@ -157,9 +157,9 @@
       date.min = bookingDate.min;
       date.max = bookingDate.max;
       const initial = !date.value || date.value < date.min;
-      if (initial) date.value = date.min;
+      if (initial) ttBookingDate.set(date, date.min);
       load(state, initial);
-      if (date.getBoundingClientRect().bottom > innerHeight - 24) show(date);
+      if (date.getBoundingClientRect().bottom > innerHeight - 24) show(date.closest(".tt-date-field") || date);
     });
     panel.addEventListener('keydown', event => {
       if (event.key !== 'Escape') return;

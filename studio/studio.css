@@ -32,3 +32,5 @@
 @keyframes studio-hour-slice{from{opacity:.12;transform:rotateY(-71deg) translateZ(8px)}to{opacity:1;transform:none}}
 @keyframes studio-slice-picked{0%{transform:none}36%{transform:rotateY(-29deg) translateZ(14px)}100%{transform:none}}
 @media(prefers-reduced-motion:reduce){.fold-ghost{display:none!important}.pane[data-motion],[data-slice]{animation:none!important}.segments i,.date-btn,.time-btn{transition:none}}
+
+.selected-date{color:var(--dim);margin:12px 0 0}.selected-date strong{color:var(--gold);font-variant-numeric:tabular-nums}
