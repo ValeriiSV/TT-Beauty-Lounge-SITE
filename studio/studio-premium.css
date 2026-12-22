@@ -1,0 +1,27 @@
+/* Shared TT Nocturne editorial experience. Existing page-turn and slices intact. */
+:root{--ink:#fff6e8;--dim:#d1c3b5;--gold:#f3d69a;--line:#e0c18a45;--glass:#f5e1b80b;--muted:#252125;background:#101011}
+body{background:radial-gradient(ellipse at 85% 6%,#8f633326,transparent 50%),#101011}
+.layout{max-width:1270px;gap:38px;perspective:1400px}
+.editorial{border-radius:170px 170px 34px 34px;box-shadow:0 28px 66px #0009,inset 0 1px #f7deb34d;border-color:#d8b8796e;animation:tt-editorial-appear .8s ease-out backwards}
+.editorial:after{content:"";position:absolute;inset:12px;z-index:1;border:1px solid #ffdf993a;border-radius:inherit;pointer-events:none}
+.edition,.signature{z-index:2}
+.signature{padding:15px 0;text-shadow:0 4px 30px #000a}
+.studio{border-color:#d8b87966;border-radius:30px;background:radial-gradient(ellipse at 80% 0%,#3b2c254a,transparent 42%),linear-gradient(155deg,#211e22,#100f12 75%);box-shadow:0 24px 66px #0009,inset 0 1px #ffdeb23d;animation:tt-editorial-appear .85s .08s ease-out backwards}
+.studio header{background:#201c22b8;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-color:#d8b87945}
+.brand img{box-shadow:0 0 12px #d8b87955}
+.badge{background:#d8b87911;box-shadow:inset 0 1px #fff2bb24}
+.rail button,.mini,.service,.receipt,.date-btn,.time-btn,.week button,.form input,.secondary{border-color:#d8b87945;background:linear-gradient(135deg,#f2d49c10,#f2d49c02 68%),#1a181c;box-shadow:inset 0 1px #fff0c815}
+.portrait{border-radius:110px 110px 24px 24px;border-color:#f2d49c72;box-shadow:inset 0 1px #fff2c66e,0 18px 40px #0007}
+.portrait .chip{background:#211b1fc7}
+.service{border-radius:17px;transition:background .25s,border-color .25s,box-shadow .25s}
+.service.selected{background:#d8b87917;border-color:#e4c17da5;box-shadow:0 12px 24px #0003,inset 0 1px #fff0c82c}
+.service.selected .radio{box-shadow:inset 0 0 0 3px #292028}
+.receipt{border-radius:22px;background:radial-gradient(ellipse at 90% 0%,#d8b87918,transparent 58%),linear-gradient(145deg,#292429,#19171b)}
+.sticky-btn{background:linear-gradient(115deg,#fff0cb,#d8b879 59%,#f2d99c);border:1px solid #ffedbd90;box-shadow:0 10px 24px #0007,inset 0 1px #ffefbf;transition:box-shadow .25s,transform .25s}
+.sticky-btn:active{transform:scale(.985)}
+#actions{background:#1c191df2;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+.date-btn[aria-pressed=true],.time-btn[aria-pressed=true]{background:linear-gradient(145deg,#fff0c8,#d8b879);box-shadow:0 7px 14px #0007,inset 0 1px #fff5d3;color:#23190c}
+#stage>.fold-ghost{background:linear-gradient(135deg,#30252c,#151317 72%);box-shadow:inset 1px 0 #ffe6ba38,0 15px 34px #0009}
+@keyframes tt-editorial-appear{from{opacity:0;transform:rotateY(-5deg) translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:800px){.studio{border-radius:0;border:0;animation:none}.portrait{border-radius:82px 82px 23px 23px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
