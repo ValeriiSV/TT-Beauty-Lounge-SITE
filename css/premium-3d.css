@@ -147,3 +147,14 @@ header .site-language button.active{background:#d8b87925;color:#ffe6ad;box-shado
 header .tt-logo-anim img{animation:tt-nav-signature 10s ease-in-out infinite}
 @keyframes tt-nav-signature{0%,100%{transform:rotateY(0deg)}50%{transform:rotateY(23deg)}}
 @media(prefers-reduced-motion:reduce){header .tt-logo-anim img{animation:none!important}}
+/* Refined luxury: the brand is the hero; Tatiana's portrait belongs in Despre. */
+.hero-luxe-card{background:radial-gradient(ellipse at 50% 38%,#ba8c3420,transparent 65%),linear-gradient(145deg,#262126,#101013 76%);box-shadow:0 28px 70px #0007,inset 0 1px #ffe8be2b}
+.hero-luxe-card::before{display:block;inset:0;left:0!important;width:auto;background:linear-gradient(125deg,transparent 15%,#ffe3af0b 33%,transparent 55%);opacity:1;animation:none;transform:none;border-radius:inherit;z-index:1}
+.premium-orbit{top:8%;right:50%;width:clamp(180px,65%,370px);transform:translateX(50%);z-index:2}
+.premium-orbit i{border-color:#d8b87940;box-shadow:none}
+.hero-logo-stage{width:min(58%,285px);top:13%;right:50%;transform:translateX(50%);z-index:3}
+.hero-logo-stage::before{inset:-6%;border-color:#ecd8aa45;box-shadow:0 0 35px #dbb87915}
+.hero-logo-medallion{filter:drop-shadow(0 18px 26px #0008)}
+.about-swatch{width:100%;max-width:360px;aspect-ratio:4/5;border-radius:24px;margin:auto;border-color:#d8b87955}
+.about-swatch img{object-position:center 24%}
+@media(max-width:560px){.premium-orbit{top:5%;width:60%}.hero-logo-stage{top:9%;width:53%}.hero-visual{aspect-ratio:1.13;min-height:280px}.about-swatch{max-width:235px;aspect-ratio:4/4.4}}

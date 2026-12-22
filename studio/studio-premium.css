@@ -1,27 +1,85 @@
-/* Shared TT Nocturne editorial experience. Existing page-turn and slices intact. */
-:root{--ink:#fff6e8;--dim:#d1c3b5;--gold:#f3d69a;--line:#e0c18a45;--glass:#f5e1b80b;--muted:#252125;background:#101011}
-body{background:radial-gradient(ellipse at 85% 6%,#8f633326,transparent 50%),#101011}
-.layout{max-width:1270px;gap:38px;perspective:1400px}
-.editorial{border-radius:170px 170px 34px 34px;box-shadow:0 28px 66px #0009,inset 0 1px #f7deb34d;border-color:#d8b8796e;animation:tt-editorial-appear .8s ease-out backwards}
-.editorial:after{content:"";position:absolute;inset:12px;z-index:1;border:1px solid #ffdf993a;border-radius:inherit;pointer-events:none}
-.edition,.signature{z-index:2}
-.signature{padding:15px 0;text-shadow:0 4px 30px #000a}
-.studio{border-color:#d8b87966;border-radius:30px;background:radial-gradient(ellipse at 80% 0%,#3b2c254a,transparent 42%),linear-gradient(155deg,#211e22,#100f12 75%);box-shadow:0 24px 66px #0009,inset 0 1px #ffdeb23d;animation:tt-editorial-appear .85s .08s ease-out backwards}
-.studio header{background:#201c22b8;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);border-color:#d8b87945}
-.brand img{box-shadow:0 0 12px #d8b87955}
-.badge{background:#d8b87911;box-shadow:inset 0 1px #fff2bb24}
-.rail button,.mini,.service,.receipt,.date-btn,.time-btn,.week button,.form input,.secondary{border-color:#d8b87945;background:linear-gradient(135deg,#f2d49c10,#f2d49c02 68%),#1a181c;box-shadow:inset 0 1px #fff0c815}
-.portrait{border-radius:110px 110px 24px 24px;border-color:#f2d49c72;box-shadow:inset 0 1px #fff2c66e,0 18px 40px #0007}
-.portrait .chip{background:#211b1fc7}
-.service{border-radius:17px;transition:background .25s,border-color .25s,box-shadow .25s}
-.service.selected{background:#d8b87917;border-color:#e4c17da5;box-shadow:0 12px 24px #0003,inset 0 1px #fff0c82c}
-.service.selected .radio{box-shadow:inset 0 0 0 3px #292028}
-.receipt{border-radius:22px;background:radial-gradient(ellipse at 90% 0%,#d8b87918,transparent 58%),linear-gradient(145deg,#292429,#19171b)}
-.sticky-btn{background:linear-gradient(115deg,#fff0cb,#d8b879 59%,#f2d99c);border:1px solid #ffedbd90;box-shadow:0 10px 24px #0007,inset 0 1px #ffefbf;transition:box-shadow .25s,transform .25s}
+/* TT Beauty Lounge · Studio — a restrained, appointment-first premium experience. */
+:root{--ink:#fff6ec;--dim:#c6b9ab;--gold:#e7c88d;--line:#e7c88d42;--glass:#f5e1b80a;--muted:#201d21;background:#101012}
+body{background:radial-gradient(ellipse at 12% 0%,#9b78411c,transparent 55%),#101012}
+.layout{max-width:1160px;grid-template-columns:minmax(280px,.75fr) minmax(0,1.25fr);gap:24px;padding:clamp(24px,5vh,60px) 24px;align-items:start}
+.editorial{position:sticky;top:24px;min-height:510px;border-radius:24px;padding:26px;justify-content:space-between;border-color:#e7c88d42;box-shadow:0 22px 52px #0004,inset 0 1px #ffe5b72b;background:radial-gradient(ellipse at 24% 10%,#e7c88d13,transparent 40%),linear-gradient(155deg,#211e23,#141316);overflow:hidden;animation:studio-refined-enter .65s ease-out backwards}
+.editorial:before{background:linear-gradient(120deg,transparent 18%,#ffe3b80a 37%,transparent 58%);z-index:0}
+.editorial:after{content:"";position:absolute;inset:9px;z-index:1;border:1px solid #e7c88d18;border-radius:17px;pointer-events:none}
+.edition,.editorial-brand,.editorial-footer{position:relative;z-index:2}
+.edition{gap:8px;align-items:center;letter-spacing:.08em;flex-wrap:wrap}
+.edition span{font-size:10px;letter-spacing:.12em;color:#e7c88d;font-weight:700}
+.editorial-brand{display:grid;justify-items:start;gap:20px}
+.editorial-emblem{display:grid;place-items:center;width:126px;height:126px;border:1px solid #e7c88d45;border-radius:50%;position:relative;perspective:800px;background:radial-gradient(circle,#d8b8791c,transparent 75%)}
+.editorial-emblem img{width:106px;height:106px;border-radius:50%;box-shadow:0 8px 20px #0006;animation:studio-emblem 9s ease-in-out infinite}
+.editorial-copy .eyebrow{font-size:10px;letter-spacing:.16em}
+.editorial-copy p{font:normal clamp(26px,2.8vw,34px)/1.12 Georgia,serif;letter-spacing:-.025em;color:#fff6ec;margin:9px 0 9px}
+.editorial-copy small{font-size:13px;line-height:1.65;color:var(--dim)}
+.editorial-footer{font-size:12px;display:grid;gap:4px;padding-top:14px;border-top:1px solid #e7c88d26;color:var(--dim)}
+.editorial-footer span:first-child{color:#f5ead9;font-weight:700}
+.studio{min-height:510px;border-color:#e7c88d48;border-radius:24px;background:radial-gradient(ellipse at 100% 0%,#e7c88d0b,transparent 48%),linear-gradient(150deg,#211e23,#171619 75%);box-shadow:0 22px 52px #0005,inset 0 1px #ffdeb22b;animation:studio-refined-enter .65s .06s ease-out backwards;overflow:clip}
+.studio header{padding:18px 24px;background:#1e1b1fc9;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-color:#e7c88d28}
+.brand img{box-shadow:0 0 10px #d8b87930}
+.brand{font-size:1.12rem}
+.badge{background:#e7c88d0b;box-shadow:inset 0 1px #fff2bb11;font-weight:700;font-size:.65rem}
+.rail{padding:15px 24px 0}
+.rail button,.mini,.service,.receipt,.date-btn,.time-btn,.week button,.form input,.secondary{border-color:#e7c88d42;background:linear-gradient(135deg,#f2d49c0a,#f2d49c02 68%),#1b191d;box-shadow:inset 0 1px #fff0c810}
+#stage{padding:21px 24px 24px}
+#stage h1{font:normal clamp(28px,4vw,38px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:8px 0 11px}
+#stage h2{font:normal 25px/1.15 Georgia,serif;letter-spacing:-.02em}
+.welcome{display:grid;gap:0}
+.welcome>.eyebrow{color:var(--gold);font-size:10px;letter-spacing:.15em}
+.welcome>p{font-size:14px;margin:0 0 19px;line-height:1.6}
+.stylist-select{position:relative;isolation:isolate;display:grid;grid-template-columns:76px minmax(0,1fr) 28px;gap:13px;align-items:center;padding:16px;border:1px solid #e7c88d69;border-radius:19px;background:linear-gradient(145deg,#e7c88d11,#e7c88d03 62%),#211e22;box-shadow:inset 0 1px #ffe7b626,0 15px 30px #0003}
+.stylist-select img{width:76px;height:76px;object-fit:cover;object-position:center 25%;border-radius:50%;border:1px solid #e7c88d69;background:#211c20}
+.stylist-info .eyebrow{font-size:9px;letter-spacing:.12em}
+#stage .stylist-info h2{font-size:clamp(20px,2.2vw,25px);margin:4px 0;color:#fff6ec}
+.stylist-info p{margin:0;font-size:13px;color:var(--dim);line-height:1.4}
+.stylist-check{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e7c88d;color:#221b14;font-size:15px;font-weight:900;box-shadow:0 4px 10px #0004}
+.booking-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:17px}
+.booking-guide div{display:flex;align-items:center;gap:7px;padding:10px 8px;min-width:0;border:1px solid #e7c88d24;border-radius:12px;background:#f8e5bb04}
+.booking-guide div span{color:var(--gold);font:500 11px/1 'Georgia',serif}
+.booking-guide div strong{font-size:11px;color:#ebdecb;font-weight:650;line-height:1.35}
+.welcome .welcome-note{margin:14px 0 0;font-size:12px;color:var(--dim)}
+.service{border-radius:14px;transition:background .25s,border-color .25s,box-shadow .25s}
+.service.selected{background:#e7c88d13;border-color:#e7c88d80;box-shadow:0 10px 22px #0003,inset 0 1px #fff0c825}
+.service.selected .radio{box-shadow:inset 0 0 0 3px #2a2528}
+.receipt{border-radius:20px;background:radial-gradient(ellipse at 90% 0%,#e7c88d12,transparent 60%),#242126}
+#stage .receipt h2{font-size:36px}
+.sticky-btn{background:linear-gradient(115deg,#fae7bd,#daba80 59%,#f1d6a0);border:1px solid #ffedbd70;box-shadow:0 7px 18px #0004,inset 0 1px #fff4d3;transition:box-shadow .25s,transform .25s;border-radius:12px}
 .sticky-btn:active{transform:scale(.985)}
-#actions{background:#1c191df2;-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
-.date-btn[aria-pressed=true],.time-btn[aria-pressed=true]{background:linear-gradient(145deg,#fff0c8,#d8b879);box-shadow:0 7px 14px #0007,inset 0 1px #fff5d3;color:#23190c}
-#stage>.fold-ghost{background:linear-gradient(135deg,#30252c,#151317 72%);box-shadow:inset 1px 0 #ffe6ba38,0 15px 34px #0009}
-@keyframes tt-editorial-appear{from{opacity:0;transform:rotateY(-5deg) translateY(12px)}to{opacity:1;transform:none}}
-@media(max-width:800px){.studio{border-radius:0;border:0;animation:none}.portrait{border-radius:82px 82px 23px 23px}}
+#actions{background:#1c191df7;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);padding:13px 24px max(13px,env(safe-area-inset-bottom))}
+.date-btn[aria-pressed=true],.time-btn[aria-pressed=true]{background:linear-gradient(145deg,#fff0c8,#e7c88d);box-shadow:0 6px 13px #0005,inset 0 1px #fff5d3;color:#23190c}
+#stage>.fold-ghost{background:linear-gradient(135deg,#30252c,#151317 72%);box-shadow:inset 1px 0 #ffe6ba38,0 12px 28px #0006}
+.pane[data-motion="forward"]{--turn-angle:52deg}
+.pane[data-motion="backward"]{--turn-angle:-52deg}
+.fold-ghost[data-fold="forward"]{--fold-angle:-55deg}
+.fold-ghost[data-fold="backward"]{--fold-angle:55deg}
+@keyframes studio-refined-enter{from{opacity:0;transform:translateY(9px) rotateX(2deg)}to{opacity:1;transform:none}}
+@keyframes studio-emblem{0%,100%{transform:rotateY(-7deg) translateY(0)}50%{transform:rotateY(8deg) translateY(-3px)}}
+@media(max-width:800px){
+ .layout{display:block;max-width:600px;padding:0;min-height:100svh}
+ .editorial{display:none}
+ .studio{min-height:100svh;border-radius:0;border:0;animation:none}
+ .studio header{padding: max(14px,env(safe-area-inset-top)) 18px 13px}
+ .rail{padding:13px 18px 0}
+ #stage{padding:18px}
+ #actions{padding:12px 18px max(13px,env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+ #stage h1{font-size:30px}
+ .stylist-select{grid-template-columns:62px minmax(0,1fr) 23px;gap:10px;padding:13px}
+ .stylist-select img{width:62px;height:62px}
+ .stylist-check{width:23px;height:23px;font-size:13px}
+ #stage .stylist-info h2{font-size:21px}
+ .booking-guide{grid-template-columns:1fr;gap:6px;margin-top:16px}
+ .booking-guide div{padding:10px 11px;gap:11px}
+ .booking-guide div strong{font-size:12px}
+}
+@media(max-width:365px){.studio header,.rail,#stage,#actions{padding-left:13px;padding-right:13px}.brand{font-size:1rem}.badge{letter-spacing:0}.stylist-select{grid-template-columns:53px minmax(0,1fr) 21px;gap:8px}.stylist-select img{width:53px;height:53px}.stylist-info p{font-size:12px}.stylist-check{width:21px;height:21px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Keep the short welcome balanced on very large displays; the longer
+   service and confirmation steps retain the normal top-aligned scroll. */
+@media(min-width:801px){
+ .layout:has(.welcome){align-content:center;align-items:stretch}
+ .layout:has(.welcome) .editorial{position:relative;top:auto}
+}
