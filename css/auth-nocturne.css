@@ -1,0 +1,53 @@
+/* Nocturne Privé — physical medallion, polished glass and two-face 3D turn.
+   Existing authentication IDs, handlers and requests are untouched. */
+#clientAuthCard{min-width:0;padding:clamp(10px,2.2vw,22px);border-radius:25px;border-color:#e7c88d42}
+#clientAccountOptions>.account-toggle{border-radius:18px;min-height:62px;background:linear-gradient(127deg,#322a24,#19171a 54%,#26201e);border-color:#e7c88d65;box-shadow:inset 0 1px #fff3d32e,0 7px 22px #0004}
+#clientAccountOptions>.account-toggle .account-toggle__icon{border-radius:13px;background:linear-gradient(145deg,#e7c88d50,#3a2e26);border-color:#e7c88d65}
+#clientAuthCard:has(#clientAccountOptions[open]){background:#171619;border-color:#e7c88d40;box-shadow:0 24px 50px #0005;padding:clamp(9px,2vw,19px)}
+#clientAuthLoggedOut.tt-client-orbit{--orbit-ink:#fff6e9;--auth-gold:#e7c88d;padding:20px clamp(8px,2vw,19px) 17px;margin-top:11px;border:1px solid #e7c88d37;border-radius:24px;position:relative;isolation:isolate;color:var(--orbit-ink);background:radial-gradient(ellipse 90% 36% at 50% -5%,#9c754133,transparent 90%),radial-gradient(ellipse at 102% 81%,#96714e12,transparent 53%),linear-gradient(150deg,#282426,#121114 64%,#201a20);box-shadow:inset 0 1px #ffe5bd24,0 20px 36px #0004}
+#clientAccountOptions[open] #clientAuthLoggedOut{animation:tt-private-enter .52s cubic-bezier(.2,.77,.24,1) both}
+@keyframes tt-private-enter{from{opacity:0;transform:translateY(9px) scale(.98)}to{opacity:1;transform:none}}
+#clientAuthLoggedOut .tt-orbit-brand{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;text-align:center;gap:0;position:relative;padding:0;margin:0 auto 17px;width:100%}
+#clientAuthLoggedOut .tt-auth-emblem{position:relative;isolation:isolate;display:grid;place-items:center;width:min(176px,80%);aspect-ratio:1;margin:-3px auto 9px;perspective:650px;pointer-events:none;background:radial-gradient(circle,#e7c88d23,transparent 68%)}
+#clientAuthLoggedOut .tt-auth-halo{position:absolute;inset:3%;z-index:1;pointer-events:none;border:1px solid #e7c88d7a;border-radius:50%;box-shadow:0 0 13px #e7c88d20,inset 0 0 9px #e7c88d13}
+#clientAuthLoggedOut .tt-auth-halo.halo-one{transform:rotateX(55deg) rotateZ(-28deg);animation:tt-private-ring-one 8s ease-in-out infinite}
+#clientAuthLoggedOut .tt-auth-halo.halo-two{transform:rotateY(57deg) rotateZ(32deg);animation:tt-private-ring-two 10s ease-in-out infinite}
+#clientAuthLoggedOut .tt-auth-halo.halo-three{inset:9%;border-color:#e7c88d33;border-style:dashed;transform:rotateX(-32deg) rotateY(-30deg)}
+#clientAuthLoggedOut .tt-auth-medallion{position:relative;display:grid;place-items:center;width:68%;aspect-ratio:1;z-index:2;border-radius:50%;transform-style:preserve-3d;transform:rotateY(-12deg) rotateX(5deg);animation:tt-private-medallion 6.6s ease-in-out infinite;background:linear-gradient(125deg,#fff1c9,#aa783b 43%,#f8db96 70%,#745020);border:2px solid #f6dea9}
+#clientAuthLoggedOut .tt-auth-medallion img{grid-area:auto;position:absolute;display:block;border-radius:50%;width:100%;height:100%;object-fit:cover;transform:translateZ(5px);box-shadow:0 8px 22px #0006,0 0 15px #d8b87930;border:2px solid #f9e4bc}
+#clientAuthLoggedOut .tt-auth-coin-edge{position:absolute;inset:-1px;border-radius:50%;background:linear-gradient(125deg,#fff0c5,#805522 48%,#d5b16a);transform:translateZ(-6px);border:2px solid #c59b5c}
+#clientAuthLoggedOut .tt-auth-spark{position:absolute;z-index:3;width:4px;height:4px;border-radius:50%;background:#ffe8b4;box-shadow:0 0 12px 2px #e7c88d85;animation:tt-private-spark 4.8s ease-in-out infinite}
+#clientAuthLoggedOut .spark-one{top:22%;right:14%}
+#clientAuthLoggedOut .spark-two{bottom:20%;left:12%;animation-delay:1.6s}
+@keyframes tt-private-ring-one{0%,100%{transform:rotateX(55deg) rotateZ(-28deg)}50%{transform:rotateX(35deg) rotateZ(16deg)}}
+@keyframes tt-private-ring-two{0%,100%{transform:rotateY(57deg) rotateZ(32deg)}50%{transform:rotateY(38deg) rotateZ(65deg)}}
+@keyframes tt-private-medallion{0%,100%{transform:rotateY(-13deg) rotateX(7deg) translateY(0)}50%{transform:rotateY(15deg) rotateX(-5deg) translateY(-5px)}}
+@keyframes tt-private-spark{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:.95;transform:scale(1.1)}}
+#clientAuthLoggedOut .tt-orbit-kicker{grid-area:auto;margin:0 0 5px;color:#f4d89e;font-size:10px;letter-spacing:.25em}
+#clientAuthLoggedOut .tt-orbit-brand h3{color:#fff6e9;font:500 clamp(26px,6vw,36px)/1.06 Georgia,serif;letter-spacing:-.025em;margin:0}
+#clientAuthLoggedOut .tt-orbit-brand p{grid-column:auto;color:#cdbdab;font-size:12px;line-height:1.45;margin:8px 0 0;max-width:32ch}
+#clientAuthLoggedOut .tt-orbit-stage{perspective:1250px;perspective-origin:center 42%;width:min(100%,480px);isolation:auto;position:relative}
+#clientAuthLoggedOut .tt-orbit-stage::before{inset:3% 0 0;z-index:-1;transform:translateY(10px);border-radius:28px;filter:blur(10px);background:radial-gradient(ellipse at 16% 5%,#e7c88d3b,transparent 58%),radial-gradient(ellipse at 95% 88%,#cf8d7150,transparent 50%),#9c754117}
+#clientAuthLoggedOut .tt-orbit-turn{min-height:460px;aspect-ratio:auto;width:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .83s cubic-bezier(.23,.68,.18,1);transform-origin:center}
+#clientAuthLoggedOut .tt-orbit-turn.is-flipped{transform:rotateY(180deg)}
+#clientAuthLoggedOut .tt-orbit-face{border-radius:26px;min-width:0;padding:22px clamp(13px,4vw,25px);color:#fff6e9;border:1px solid #e7c88d73;border-top-color:#fff0c0b8;border-left-color:#e7c88d91;background:radial-gradient(ellipse 88% 32% at 12% 0%,#e7c88d24,transparent 100%),radial-gradient(ellipse 74% 62% at 100% 100%,#b67f5232,transparent 100%),linear-gradient(145deg,#302a2b,#18171b 61%,#292129);box-shadow:inset 1px 1px #fff3d345,inset -1px -1px #e7c88d38,0 16px 35px #0006,0 4px 0 #95784b47;backdrop-filter:none;-webkit-backdrop-filter:none;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:translateZ(5px)}
+#clientAuthLoggedOut .tt-orbit-rear{transform:rotateY(180deg) translateZ(5px)}
+#clientAuthLoggedOut .tt-orbit-face::before{content:"";position:absolute;inset:4px;pointer-events:none;border-radius:22px;border:1px solid #fff3d318;background:radial-gradient(ellipse 65% 5% at 25% 0%,#fff2cf88,transparent 100%),linear-gradient(124deg,transparent 17%,#ffe1b113 28%,transparent 46%)}
+#clientAuthLoggedOut .tt-orbit-face[inert]{pointer-events:none}
+#clientAuthLoggedOut .tt-orbit-face form{position:relative;width:100%;min-width:0;margin:auto;text-align:left}
+#clientAuthLoggedOut .tt-orbit-face h4{color:#fff6e9;font:500 clamp(25px,6vw,34px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:0 0 17px;text-align:center}
+#clientAuthLoggedOut .tt-orbit-face label{color:#f5e8d3;font-size:12px;margin:0 0 11px;font-weight:680}
+#clientAuthLoggedOut .tt-orbit-face input{color:#fff8ec;font-size:16px;height:46px;border:1px solid #ebd29b4d;border-radius:13px;background:#111014ba;box-shadow:inset 0 2px 4px #0005,0 1px #fff3d315;padding:8px 12px;caret-color:#f1d99e;scroll-margin:110px 0 18px}
+#clientAuthLoggedOut .tt-orbit-face input:focus{outline:2px solid #e7c88d90;outline-offset:2px;border-color:#ffe6af}
+#clientAuthLoggedOut .tt-orbit-submit{min-height:46px;position:relative;isolation:isolate;overflow:hidden;border-radius:14px;border:1px solid #ffeac2;color:#281c12;background:linear-gradient(115deg,#fff0cb 0%,#d8b879 58%,#f5dcaa 100%);box-shadow:inset 0 1px #fff7e1,0 8px 18px #0004;transition:transform .2s ease,box-shadow .25s ease}
+#clientAuthLoggedOut .tt-orbit-submit::after{content:"";position:absolute;inset:-50% auto -50% -22%;width:20%;background:linear-gradient(90deg,transparent,#fff8df9c,transparent);transform:skewX(-19deg);pointer-events:none;animation:tt-private-shine 6s ease-in-out infinite}
+@keyframes tt-private-shine{0%,68%{left:-25%;opacity:0}74%{opacity:.9}93%,100%{left:120%;opacity:0}}
+#clientAuthLoggedOut .tt-orbit-submit:active{transform:scale(.985)}
+#clientAuthLoggedOut .tt-orbit-text{color:#e9d2af;text-underline-offset:4px}
+#clientAuthLoggedOut .tt-orbit-switch{display:flex;align-items:center;justify-content:center;gap:7px;color:#f4dcac;min-height:44px;margin-top:5px;border-radius:13px;border:1px solid #e7c88d59;background:linear-gradient(135deg,#f5d59d1d,#100f1218);box-shadow:inset 0 1px #fff4d51e;text-decoration:none}
+#clientAuthLoggedOut .tt-orbit-switch span{color:#ffe3aa;display:inline-block;transition:transform .35s ease}
+#clientAuthLoggedOut .tt-orbit-switch:hover span{transform:rotate(25deg)}
+#clientAuthLoggedOut .tt-orbit-face :is(input,button):focus-visible{outline-color:#ffe8b9}
+#clientAuthLoggedOut .tt-orbit-message:not(:empty){font-size:12px;line-height:1.4;margin:10px 0 0;padding:9px 10px;color:#fff2d5;background:#a77b4e19;border-radius:10px;border:1px solid #e7c88d36}
+@media(max-width:560px){#clientAuthLoggedOut.tt-client-orbit{padding:14px 7px 13px;border-radius:19px}#clientAuthLoggedOut .tt-auth-emblem{width:145px}#clientAuthLoggedOut .tt-orbit-turn{min-height:438px}#clientAuthLoggedOut .tt-orbit-face{padding:17px 13px;border-radius:20px}#clientAuthLoggedOut .tt-orbit-face::before{border-radius:17px}#clientAuthLoggedOut .tt-orbit-face label{margin-bottom:8px}#clientAuthLoggedOut .tt-orbit-brand p{padding:0 5px}}
+@media(prefers-reduced-motion:reduce){#clientAuthLoggedOut *,#clientAuthLoggedOut *::before,#clientAuthLoggedOut *::after{animation:none!important;transition:none!important}#clientAccountOptions[open] #clientAuthLoggedOut{animation:none!important}#clientAuthLoggedOut .tt-orbit-turn{transform:none!important}#clientAuthLoggedOut .tt-orbit-face{transform:none!important}#clientAuthLoggedOut .tt-orbit-face[aria-hidden="true"]{visibility:hidden}#clientAuthLoggedOut .tt-auth-medallion{transform:none}}
