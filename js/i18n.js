@@ -14,6 +14,11 @@ const RU={'Păr':'Волосы','Tunsori dame':'Женская стрижка','
 'Ex: Ana P.':'Напр.: Анна П.','Spune-ne cum a fost experiența ta...':'Расскажите о ваших впечатлениях...','07XX XXX XXX':'07XX XXX XXX','Detalii despre ce ți-ai dori...':'Расскажите, какой результат вы хотите...','Verificăm orele disponibile...':'Проверяем доступное время...','Orele libere nu au putut fi încărcate.':'Не удалось загрузить свободное время.','Nu există ore libere în această zi':'В этот день свободного времени нет','Nu există suficient timp liber pentru această procedură. Alege altă zi.':'Для этой процедуры недостаточно свободного времени. Выберите другой день.','Alege ora':'Выберите время','Orele nu sunt disponibile momentan':'Сейчас время недоступно','Se trimite...':'Отправляем...','Te rugăm să alegi o notă (stele) înainte de a trimite.':'Пожалуйста, выберите оценку перед отправкой.','Recenzia nu a putut fi trimisă.':'Не удалось отправить отзыв.','Mulțumim! Recenzia a fost trimisă spre aprobare.':'Спасибо! Отзыв отправлен на модерацию.','Nu am putut trimite recenzia. Încearcă din nou.':'Не удалось отправить отзыв. Попробуйте ещё раз.','Ora aleasă tocmai a fost ocupată. Selectează altă oră.':'Выбранное время только что заняли. Выберите другое.','Programarea nu a putut fi trimisă.':'Не удалось отправить заявку.'
 };
 Object.assign(RU, {
+  'arta noastră.': 'наше искусство.',
+  'Str. Columna 59': 'ул. Колумна, 59',
+  'Str. Columna 59 · Google Maps':'ул. Колумна, 59 · Google Maps',
+  'Lucrări din portofoliu': 'Работы из портфолио',
+
   'Vezi orele disponibile': 'Посмотреть свободное время',
   'Ascunde orele disponibile': 'Скрыть свободное время',
   'Alege ziua': 'Выберите день',
