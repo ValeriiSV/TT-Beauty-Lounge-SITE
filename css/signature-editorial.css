@@ -160,3 +160,31 @@
 .signature-editorial .signature-video-toggle.is-playing .signature-pause-icon{display:block}
 @media(max-width:480px){.signature-editorial .signature-video-toggle{top:15%;width:42px;height:42px}}
 @media(prefers-reduced-motion:reduce){.signature-editorial .signature-motion,.signature-editorial .signature-video-toggle{transition:none}}
+
+/* Signature Reel — one real portfolio film, full vertical frame. */
+.signature-editorial .hero-visual{
+  display:grid;place-items:center;aspect-ratio:auto;min-height:0;max-width:none;
+}
+.signature-editorial .hero-luxe-card{
+  width:min(100%,380px,43svh);height:auto;min-height:0;position:relative;margin:auto;
+}
+.signature-editorial .signature-main.signature-reel{
+  position:relative;inset:auto;width:100%;height:auto;aspect-ratio:9/16;
+  border-radius:clamp(24px,4vw,44px);box-shadow:0 24px 68px #0009,0 0 0 4px #d4b68112;
+  background:#1a1517;overflow:hidden;border:1px solid #e3c89ca6;
+}
+.signature-editorial .signature-reel img,.signature-editorial .signature-reel video{width:100%;height:100%;object-fit:cover;object-position:center;transform:none!important}
+.signature-editorial .signature-reel::after{background:linear-gradient(180deg,#110d145e,transparent 21%,transparent 75%,#100d12b5)}
+.signature-editorial .signature-reel .signature-image-caption{bottom:clamp(16px,3vw,26px);left:clamp(15px,2vw,24px)}
+.signature-editorial .signature-reel .signature-image-caption strong{font-size:clamp(21px,2.5vw,29px)}
+.signature-editorial .signature-label{top:15px;left:15px;right:auto;max-width:calc(100% - 82px);font-size:10px;padding:8px 10px}
+.signature-editorial .signature-video-toggle{top:14px;right:14px;width:42px;height:42px}
+.signature-editorial .hero-badges{position:static;width:100%;justify-content:center;margin:12px 0 0;gap:6px}
+@media(max-width:900px){.signature-editorial .hero-luxe-card{width:min(100%,360px)}}
+@media(max-width:560px){
+  .signature-editorial .hero-luxe-card{width:min(100%,315px)}
+  .signature-editorial .signature-main.signature-reel{border-radius:26px}
+  .signature-editorial .signature-label{font-size:9px;top:11px;left:11px}
+  .signature-editorial .signature-video-toggle{top:10px;right:10px}
+  .signature-editorial .hero-badges{justify-content:center}
+}

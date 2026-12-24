@@ -12,8 +12,8 @@
     const playing = active();
     const ru = document.documentElement.lang === 'ru';
     const label = playing
-      ? (ru ? 'Приостановить видео портфолио' : 'Oprește videourile din portofoliu')
-      : (ru ? 'Воспроизвести видео портфолио' : 'Pornește videourile din portofoliu');
+      ? (ru ? 'Приостановить видео портфолио' : 'Oprește montajul din portofoliu')
+      : (ru ? 'Воспроизвести видео портфолио' : 'Pornește montajul din portofoliu');
     button.classList.toggle('is-playing', playing);
     button.title = label;
     button.setAttribute('aria-label', label);

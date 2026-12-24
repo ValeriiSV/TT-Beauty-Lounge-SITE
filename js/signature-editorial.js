@@ -6,11 +6,10 @@
   const timeline = gsap.timeline({defaults:{duration:.85,ease:'power3.out'}});
   timeline.from(hero.querySelectorAll('.hero-copy > *'),{opacity:0,y:17,stagger:.055,clearProps:'opacity,transform'})
     .from(hero.querySelector('.signature-main'),{opacity:0,y:24,rotateY:-7,transformPerspective:1000,clearProps:'opacity,transform'},'-=.7')
-    .from(hero.querySelector('.signature-secondary'),{opacity:0,y:28,rotateY:8,transformPerspective:1000,clearProps:'opacity,transform'},'-=.56')
     .from(hero.querySelector('.signature-label'),{opacity:0,y:-8,duration:.5,clearProps:'opacity,transform'},'-=.35');
   if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
     const art = hero.querySelector('.hero-luxe-card');
-    const panels = [art.querySelector('.signature-main'),art.querySelector('.signature-secondary')];
+    const panels = [...art.querySelectorAll('.signature-main')];
     timeline.eventCallback('onComplete',()=> {
       if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const move = panels.map((panel,index)=>({x:gsap.quickTo(panel,'x',{duration:.55,ease:'power3.out'}),y:gsap.quickTo(panel,'y',{duration:.55,ease:'power3.out'}),factor:index?1.15:.55}));
