@@ -147,3 +147,16 @@
   .signature-editorial .hero-mini-badge[data-hero-rating]{display:none}
   .signature-editorial .hero-mini-badge{font-size:10px;padding:6px 8px;min-height:29px}
 }
+
+/* Signature Motion: posters stay visible until each real video starts. */
+.signature-editorial .signature-motion{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 48%;opacity:0;transition:opacity .45s ease;pointer-events:none;background:transparent}
+.signature-editorial .signature-motion.is-ready{opacity:1}
+.signature-editorial .signature-video-toggle{position:absolute;right:0;top:12%;z-index:5;width:44px;height:44px;display:grid;place-items:center;border:1px solid #d7b8836b;border-radius:50%;background:#221d21cf;color:#f4dec0;backdrop-filter:blur(16px);cursor:pointer;box-shadow:0 8px 22px #0005;transition:background .2s ease,transform .2s ease}
+.signature-editorial .signature-video-toggle[hidden]{display:none}
+.signature-editorial .signature-video-toggle:hover{background:#3b302c;transform:translateY(-1px)}
+.signature-editorial .signature-video-toggle:focus-visible{outline:2px solid #f1d6a8;outline-offset:3px}
+.signature-editorial .signature-video-toggle svg{width:20px;height:20px;grid-area:1/1}
+.signature-editorial .signature-video-toggle .signature-pause-icon,.signature-editorial .signature-video-toggle.is-playing .signature-play-icon{display:none}
+.signature-editorial .signature-video-toggle.is-playing .signature-pause-icon{display:block}
+@media(max-width:480px){.signature-editorial .signature-video-toggle{top:15%;width:42px;height:42px}}
+@media(prefers-reduced-motion:reduce){.signature-editorial .signature-motion,.signature-editorial .signature-video-toggle{transition:none}}
