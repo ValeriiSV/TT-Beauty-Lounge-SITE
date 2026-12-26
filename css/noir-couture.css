@@ -1,0 +1,133 @@
+/* Noir Couture — approved TT Beauty Lounge concept. Presentation only. */
+@font-face{font-family:'Cormorant Noir';src:url('../assets/fonts/cormorant-noir.woff') format('woff');font-weight:400;font-style:normal;font-display:swap}
+.noir-couture{--bg:#0e0c0d;--bg-alt:#151112;--surface:#201919;--surface-2:#241d1d;--ivory:#fff7ea;--muted:#b8aaa0;--gold:#c69f6c;--gold-light:#ead1aa;--line:#4d4035;--noir-line:rgba(239,214,179,.17);--noir-glass:rgba(32,24,24,.73);--noir-serif:'Cormorant Noir','Fraunces',Georgia,serif;background:var(--bg)}
+.noir-couture .wrap{max-width:1420px;padding-inline:46px}
+.noir-couture h1,.noir-couture h2,.noir-couture h3,.noir-couture .signature-image-caption strong{font-family:var(--noir-serif);font-weight:400}
+.noir-couture header{padding:12px 0;background:transparent}
+.noir-couture header .wrap{width:calc(100% - 92px);max-width:1328px;min-height:74px;padding:10px 18px;gap:14px;border-radius:24px;background:linear-gradient(135deg,#fff3e316,transparent 42%),var(--noir-glass);backdrop-filter:blur(28px) saturate(1.15);-webkit-backdrop-filter:blur(28px) saturate(1.15);border:1px solid var(--noir-line);box-shadow:inset 0 1px 0 #fce6c218,0 12px 36px #0005}
+.noir-couture header .signature-wordmark{display:flex;flex-direction:column;gap:1px;font-size:24px;font-weight:400;letter-spacing:0;line-height:1.05;white-space:nowrap}
+.noir-couture header .signature-wordmark strong{font-family:var(--noir-serif);font-weight:400}
+.noir-couture header .signature-wordmark small{letter-spacing:0;color:var(--muted);font-size:11px;font-weight:400}
+.noir-couture header .tt-logo-sm{width:49px;height:49px;flex-basis:49px}
+.noir-couture header nav a{padding:10px 9px;font-weight:500;letter-spacing:0;font-size:13px}
+.noir-couture header .social-icon{width:31px;height:31px}
+.noir-couture .btn{border-radius:13px;letter-spacing:0;font-weight:600;min-height:46px}
+.noir-couture .btn-primary,.noir-couture header .btn-primary{color:#211710;background:linear-gradient(145deg,#fae5c6,#c69f6c 69%,#b58c59);border:1px solid #f5dec2;box-shadow:inset 0 1px #fff7,0 12px 25px #0004}
+.noir-couture .btn-ghost{background:var(--noir-glass);border-color:var(--noir-line);box-shadow:inset 0 1px #fff1;color:var(--ivory)}
+/* One full-width integrated cinematic window. The current silent montage, toggle and observer stay wired. */
+.noir-couture .hero{padding:106px 46px 0;min-height:0;background:none;display:block;overflow:visible}
+.noir-couture .hero::before{display:none}
+.noir-couture .hero>.wrap{max-width:1328px;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:0;min-height:600px;padding:50px 54px;overflow:hidden;border:1px solid var(--noir-line);border-radius:34px;background:#130e10;box-shadow:0 24px 80px #0007}
+.noir-couture .hero .hero-copy{position:relative;z-index:5;width:100%;max-width:620px;min-width:0;padding:0;opacity:1;transform:none;animation:none!important}
+.noir-couture .hero .noir-location{display:flex;gap:8px;align-items:center;margin:0 0 22px;font-size:13px;color:var(--muted);text-decoration:none;width:fit-content}
+.noir-couture .noir-location svg,.noir-couture .noir-guest svg{width:16px;height:16px;flex:none;color:var(--gold-light)}
+.noir-couture .hero h1{font-size:clamp(72px,7vw,106px);font-weight:400;line-height:.89;letter-spacing:-.045em;max-width:100%;color:var(--ivory);overflow-wrap:break-word;text-wrap:balance}
+.noir-couture .hero h1 em{font-style:normal;font-weight:400;color:var(--gold-light);text-shadow:none}
+.noir-couture .hero .lead{font-size:16px!important;line-height:1.65;max-width:414px;color:var(--muted);margin:24px 0 0}
+.noir-couture .hero .cta-row{margin-top:26px;gap:12px}
+.noir-couture .hero .cta-row .btn{padding:13px 22px;min-height:49px}
+.noir-couture .noir-guest{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin:22px 0 0}
+.noir-couture .signature-proof{display:none}
+.noir-couture .hero .hero-badges{position:static;width:100%;transform:none;margin:13px 0 0;justify-content:flex-start;gap:7px}
+.noir-couture .hero .hero-mini-badge{border:none;background:none;padding:0;min-height:0;box-shadow:none;color:var(--muted);font-size:11px}
+.noir-couture .hero .hero-mini-badge:not([data-hero-rating]){display:none}
+.noir-couture .hero .hero-visual{position:absolute;inset:0 0 0 auto;width:58%;height:100%;min-height:0;max-width:none;display:block;aspect-ratio:auto;margin:0;overflow:hidden;z-index:1;order:0;perspective:none}
+.noir-couture .hero .hero-luxe-card{width:100%;height:100%;position:relative;margin:0;padding:0;display:block;overflow:hidden;border-radius:0;border:0;box-shadow:none;background:none;animation:none!important}
+.noir-couture .hero .signature-main.signature-reel{position:absolute;inset:0;width:100%;height:100%;min-height:0;aspect-ratio:auto;border:0;border-radius:0;box-shadow:none;background:#130e10}
+.noir-couture .hero .signature-reel img,.noir-couture .hero .signature-reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;transform:scale(1.035) translate3d(var(--noir-x,0px),var(--noir-y,0px),0)!important;transition:transform .75s cubic-bezier(.2,.75,.2,1),opacity .45s;will-change:auto}
+.noir-couture .hero .signature-reel::after{z-index:1;background:linear-gradient(90deg,#130e10 0%,#130e10e8 13%,#130e1090 29%,transparent 57%),linear-gradient(0deg,#130e10e0,transparent 31%),linear-gradient(180deg,#130e103b,transparent 30%)}
+.noir-couture .hero .signature-reel .signature-image-caption{left:auto;right:83px;bottom:27px;text-align:right;gap:1px;z-index:3}
+.noir-couture .signature-image-caption span{font-size:11px;color:var(--gold-light);font-weight:500;letter-spacing:0}
+.noir-couture .signature-reel .signature-image-caption strong{font-size:30px;font-weight:400;line-height:1.05}
+.noir-couture .hero .signature-label{top:24px;left:auto;right:25px;border-radius:22px;background:#1d1715a8;padding:7px 11px;color:var(--ivory);font-size:11px;backdrop-filter:blur(16px);border-color:#fff2}
+.noir-couture .hero .signature-video-toggle{top:auto;bottom:24px;right:25px;width:49px;height:49px;border-color:#ffe5c660;background:linear-gradient(140deg,#fff4,#fff1),#21171991;backdrop-filter:blur(20px);box-shadow:inset 0 1px #fff5,0 10px 18px #0005;color:var(--ivory)}
+/* Real catalog cards: keep every service, pricing, description, dates and slot controls. */
+.noir-couture #servicii{border:0;background:var(--bg);padding:38px 0 55px}
+.noir-couture #servicii .sect-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:17px}
+.noir-couture #servicii .sect-head h2{font-size:clamp(40px,4.2vw,58px);font-weight:400;letter-spacing:-.035em;line-height:.98}
+.noir-couture #servicii .sect-head p{font-size:13px;margin:0;color:var(--muted);max-width:430px}
+.noir-couture .service-group-title{font:400 25px/1.2 var(--noir-serif);letter-spacing:0;margin:18px 0 12px}
+.noir-couture .services-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.noir-couture #servicii .svc-card{padding:0 0 12px;overflow:hidden;border-radius:24px;border-color:var(--noir-line);background:linear-gradient(135deg,#f9dec21b,transparent 43%),var(--surface);box-shadow:inset 0 1px #fff1,0 18px 38px #0004;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s}
+.noir-couture #servicii .svc-card:hover{border-color:#d7b68a82}
+.noir-couture #servicii .svc-card::before{display:none}
+.noir-couture .noir-svc-summary{position:relative;min-height:185px;display:flex;align-items:flex-end;padding:18px;isolation:isolate;overflow:hidden;cursor:pointer}
+.noir-couture .noir-svc-summary::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#181213 0%,#1b1414ec 36%,#1b141440 70%,transparent);z-index:-1;pointer-events:none}
+.noir-couture .noir-svc-summary .svc-image{position:absolute;right:0;top:0;width:60%;height:100%;object-fit:cover;object-position:50% 32%;border-radius:0;margin:0;z-index:-2;mask-image:linear-gradient(90deg,transparent,#000 38%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%)}
+.noir-couture .noir-svc-summary .svc-num{display:none}
+.noir-couture .noir-svc-copy{position:relative;z-index:2;width:min(225px,76%);min-width:0}
+.noir-couture .noir-svc-copy h3{font-size:clamp(25px,2.45vw,34px);line-height:1;margin:0 0 9px;letter-spacing:-.02em;font-weight:400;overflow-wrap:break-word}
+.noir-couture .noir-svc-copy p{margin:0 0 8px;color:var(--muted);font-size:12px;line-height:1.45}
+.noir-couture .noir-svc-copy p.svc-meta{margin:0;font-size:11px;color:var(--gold-light)}
+.noir-couture #servicii .svc-card>.svc-open-booking{margin:5px 12px 0;width:calc(100% - 24px);border-radius:13px;background:#f5dfbd0a;border:1px solid var(--noir-line);min-height:44px;color:var(--ivory);font-size:12px}
+.noir-couture #servicii .svc-card>.svc-book-panel{margin:12px 12px 0;border-radius:16px!important;background:#100d0f!important}
+.noir-couture #servicii .svc-card.svc-booking-open{transform:none!important;overflow:visible}
+.noir-couture .booking-form,.noir-couture .review-form,.noir-couture .review-card{background:linear-gradient(135deg,#f9dec214,transparent 60%),var(--bg-alt);border:1px solid var(--noir-line);border-radius:24px;box-shadow:inset 0 1px #fff1,0 17px 40px #0004}
+.noir-couture .field input,.noir-couture .field textarea,.noir-couture .field select{border-radius:12px;background:var(--surface);border-color:var(--noir-line)}
+.noir-couture .sect{border-color:var(--noir-line)}
+.noir-couture #videoGallery .g-item,.noir-couture .about-swatch{border-radius:24px;border-color:var(--noir-line)}
+@media(max-width:1170px){.noir-couture .wrap{padding-inline:30px}.noir-couture header .wrap{width:calc(100% - 60px)}.noir-couture header .social-links{display:none}.noir-couture .hero{padding-inline:30px}.noir-couture .hero>.wrap{padding:43px 37px}.noir-couture .hero h1{font-size:clamp(65px,7.4vw,91px)}}
+@media(max-width:1050px){.noir-couture header .signature-wordmark{font-size:20px}.noir-couture header nav a{padding:8px 5px;font-size:12px}.noir-couture header .wrap{gap:9px}.noir-couture header .tt-logo-sm{width:43px;height:43px;flex-basis:43px}.noir-couture .noir-svc-summary{min-height:200px;padding:15px}}
+@media(max-width:900px){
+ .noir-couture .wrap{padding-inline:18px}
+ .noir-couture header{padding:8px 0}
+ .noir-couture header .wrap{width:calc(100% - 24px);min-height:64px;border-radius:20px;padding:8px 10px;gap:8px}
+ .noir-couture header .signature-wordmark{display:flex;font-size:19px}
+ .noir-couture header .signature-wordmark small{font-size:10px}
+ .noir-couture header .btn-primary{padding:9px 12px!important;min-height:40px;font-size:11px;border-radius:10px}
+ .noir-couture header .premium-nav-toggle{width:40px;height:40px;border-radius:11px}
+ .noir-couture .hero{padding:85px 18px 0;min-height:0}
+ .noir-couture .hero>.wrap{min-height:580px;display:grid;padding:32px 30px;grid-template-columns:1fr 1fr;border-radius:28px}
+ .noir-couture .hero h1{font-size:clamp(56px,9.5vw,81px)}
+ .noir-couture .hero .hero-visual{width:56%}
+ .noir-couture #servicii .sect-head h2{font-size:43px}
+ .noir-couture .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+}
+@media(max-width:650px){
+ .noir-couture .wrap{padding-inline:12px}
+ .noir-couture header .wrap{width:calc(100% - 20px);gap:6px;padding:8px 8px;border-radius:18px;min-height:62px}
+ .noir-couture header .logo{gap:7px}
+ .noir-couture header .tt-logo-sm{width:37px;height:37px;flex-basis:37px}
+ .noir-couture header .signature-wordmark{font-size:18px}
+ .noir-couture header .signature-wordmark small{font-size:9px;letter-spacing:0}
+ .noir-couture header .site-language{gap:0;padding:2px}
+ .noir-couture header .site-language button{font-size:9px;min-width:22px;min-height:25px;padding:5px 4px}
+ .noir-couture header .btn-primary{font-size:10px;padding:7px 9px!important;min-height:36px}
+ .noir-couture header .premium-nav-toggle{width:33px;height:35px;border-radius:10px;padding:4px}
+ .noir-couture .hero{padding:83px 12px 0}
+ .noir-couture .hero>.wrap{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:24px 17px 0;min-height:0;border-radius:25px}
+ .noir-couture .hero .hero-copy{max-width:100%;padding:0}
+ .noir-couture .hero .noir-location{font-size:11px;margin-bottom:15px}
+ .noir-couture .hero h1{max-width:none;font-size:clamp(56px,15.5vw,80px);line-height:.92;letter-spacing:-.045em}
+ .noir-couture .hero .lead{font-size:13px!important;margin-top:17px;max-width:325px}
+ .noir-couture .hero .cta-row{margin-top:19px;gap:8px}
+ .noir-couture .hero .cta-row .btn{font-size:11px;padding:11px 13px;min-height:43px}
+ .noir-couture .noir-guest{font-size:11px;margin-top:15px}
+ .noir-couture .hero .hero-badges{margin:0;height:0;overflow:hidden}
+ .noir-couture .hero .hero-visual{position:relative;inset:auto;order:0;width:calc(100% + 34px);height:395px;min-height:0;margin:0 -17px;max-width:none}
+ .noir-couture .hero .signature-reel img,.noir-couture .hero .signature-reel video{object-position:center 43%;transform:none!important}
+ .noir-couture .hero .signature-reel::after{background:linear-gradient(180deg,#130e10 0%,#130e1055 12%,transparent 30%),linear-gradient(0deg,#130e10da,transparent 36%)}
+ .noir-couture .hero .signature-label{right:14px;top:19px;font-size:10px;padding:6px 10px}
+ .noir-couture .hero .signature-reel .signature-image-caption{left:17px;right:68px;bottom:21px;text-align:left}
+ .noir-couture .signature-reel .signature-image-caption strong{font-size:25px}
+ .noir-couture .hero .signature-video-toggle{right:15px;bottom:18px;width:42px;height:42px}
+ .noir-couture #servicii{padding-top:29px;padding-bottom:32px}
+ .noir-couture #servicii .sect-head{align-items:start;gap:8px;flex-direction:column}
+ .noir-couture #servicii .sect-head h2{font-size:39px}
+ .noir-couture #servicii .sect-head p{font-size:12px;max-width:100%;margin:0}
+ .noir-couture .services-grid{grid-template-columns:1fr;gap:10px}
+ .noir-couture .noir-svc-summary{min-height:145px;padding:16px}
+ .noir-couture #servicii .svc-card{border-radius:20px}
+ .noir-couture .noir-svc-summary .svc-image{width:55%;object-position:center 30%}
+ .noir-couture .noir-svc-copy{width:70%}
+ .noir-couture .noir-svc-copy h3{font-size:30px}
+ .noir-couture #servicii .svc-card>.svc-open-booking{margin:4px 10px 0;width:calc(100% - 20px)}
+ .noir-couture .sect{padding-top:45px;padding-bottom:46px}
+}
+@media(max-width:420px){.noir-couture header .signature-wordmark small{display:none}.noir-couture header .signature-wordmark{max-width:88px;white-space:normal;font-size:17px}.noir-couture header .site-language button{min-width:20px;font-size:8px}.noir-couture header .wrap{gap:5px}}
+@media(max-width:360px){.noir-couture header .signature-wordmark{display:none}.noir-couture .hero>.wrap{padding:22px 14px 0}.noir-couture .hero .hero-visual{width:calc(100% + 28px);margin:0 -14px;height:350px}.noir-couture .hero h1{font-size:55px}.noir-couture .hero .cta-row .btn{font-size:10px;padding-inline:11px}}
+@media(prefers-reduced-motion:reduce){.noir-couture .hero .signature-reel img,.noir-couture .hero .signature-reel video,.noir-couture .svc-card{transform:none!important;transition:none!important}.noir-couture .hero-copy,.noir-couture .hero-luxe-card{opacity:1!important;animation:none!important}.noir-couture .signature-motion,.noir-couture .signature-video-toggle{transition:none}}
+/* Keep the approved main action visible in the mobile glass rail. */
+.noir-couture #servicii .sect-head{max-width:none;width:100%}
+.noir-couture #servicii .sect-head h2{min-width:0;flex:0 1 auto}
+@media(max-width:650px){.noir-couture header .btn-primary{display:inline-flex;flex:none;white-space:nowrap}.noir-couture header .logo{min-width:0}.noir-couture header .site-language{flex:none}.noir-couture header .premium-nav-toggle{flex:none}}
