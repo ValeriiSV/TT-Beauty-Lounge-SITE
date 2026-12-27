@@ -1,0 +1,58 @@
+/* Noir Couture · Four Seasons. Effects are visual-only and privacy-preserving. */
+.noir-couture[data-tt-season="spring"]{--tt-season-accent:#e5b8c7;--tt-season-bright:#f9d9e0;--tt-season-line:#d69eaf56;--tt-season-glow:#d69eaf26;--tt-season-deep:#ba718b}
+.noir-couture[data-tt-season="summer"]{--tt-season-accent:#e6c174;--tt-season-bright:#ffe8b6;--tt-season-line:#e3b65c55;--tt-season-glow:#dca84e24;--tt-season-deep:#b18a43}
+.noir-couture[data-tt-season="autumn"]{--tt-season-accent:#d9a274;--tt-season-bright:#f4cfaa;--tt-season-line:#ca8b585b;--tt-season-glow:#cd793527;--tt-season-deep:#a95835}
+.noir-couture[data-tt-season="winter"]{--tt-season-accent:#cddcde;--tt-season-bright:#ebf1ef;--tt-season-line:#b8d2d159;--tt-season-glow:#d0e7f123;--tt-season-deep:#9ab3bf}
+.tt-season-badge[hidden],.tt-season-festive[hidden]{display:none!important}
+.noir-couture .tt-season-badge{margin:0 0 20px;display:inline-flex;align-items:center;gap:10px;max-width:100%;padding:6px 8px 6px 7px;min-height:48px;border:1px solid var(--tt-season-line,#ead1aa55);border-radius:15px;background:linear-gradient(125deg,#ffffff09,transparent),#1b1618bb;box-shadow:inset 0 1px 0 #fff2,0 8px 22px #0003;backdrop-filter:blur(14px);color:var(--tt-season-bright,#ead1aa);position:relative;z-index:6}
+.tt-season-emblem{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 30% 26%,#ffffff13,transparent 68%),#0c0a0b;border:1px solid var(--tt-season-line);box-shadow:inset 0 1px 0 #fff2,0 6px 12px #0006;color:var(--tt-season-accent);perspective:400px}
+.tt-season-emblem svg{width:25px;height:25px;display:block;filter:drop-shadow(0 0 6px var(--tt-season-glow));transform-origin:center}
+.tt-season-caption{display:flex;flex-direction:column;gap:2px;min-width:0;padding-right:4px}
+.tt-season-caption strong{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2;color:var(--tt-season-bright)}
+.tt-season-caption small{font-size:11px;font-weight:400;color:#b9ada7;white-space:nowrap}
+.noir-couture .tt-season-toggle{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:94px;min-height:32px;padding:5px 8px;border-radius:10px;background:#ffffff06;border:1px solid #ffffff13;color:var(--tt-season-bright);font:500 10px/1.2 Manrope,Arial,sans-serif;cursor:pointer;transition:background .2s ease-out,transform .2s ease-out;white-space:nowrap}
+.noir-couture .tt-season-toggle:focus-visible{outline:2px solid var(--tt-season-accent);outline-offset:3px}
+.noir-couture .tt-season-toggle:hover{background:#ffffff0c}
+.noir-couture .tt-season-toggle:active{transform:scale(.97)}
+.noir-couture .tt-season-toggle:disabled{opacity:.75;cursor:default}
+.tt-season-toggle svg{width:13px;height:13px;flex:none}
+.tt-season-badge[data-motion="off"] .tt-season-toggle svg{opacity:.48}
+.noir-couture[data-tt-season] .hero>.wrap{border-color:var(--tt-season-line);box-shadow:0 24px 80px #0007,0 0 28px var(--tt-season-glow)}
+.noir-couture[data-tt-season] .hero h1 em{color:var(--tt-season-bright)}
+.noir-couture[data-tt-season] #servicii .svc-card:hover{border-color:var(--tt-season-accent)}
+.noir-couture[data-tt-season] .strand-divider svg{filter:drop-shadow(0 0 6px var(--tt-season-glow))}
+.tt-season-atmosphere{position:absolute;inset:0;overflow:hidden;border-radius:inherit;z-index:4;pointer-events:none;isolation:isolate;contain:layout paint}
+.tt-season-aurora{position:absolute;inset:-10%;opacity:.85;background:radial-gradient(ellipse at 89% 7%,var(--tt-season-glow) 0%,transparent 31%),radial-gradient(ellipse at 6% 95%,var(--tt-season-glow) 0%,transparent 31%);mix-blend-mode:screen;pointer-events:none}
+.noir-couture[data-tt-season="summer"] .tt-season-aurora{background:radial-gradient(ellipse at 90% 0%,#e9b55b35,transparent 44%),linear-gradient(130deg,transparent 69%,#f2c67a13 80%,transparent 91%)}
+.tt-season-particles{position:absolute;inset:0;pointer-events:none}
+.tt-season-particle{display:block;position:absolute;left:var(--x);top:0;width:var(--size);height:var(--size);pointer-events:none;opacity:0;transform-origin:center;will-change:transform,opacity;animation-duration:var(--duration);animation-delay:var(--delay);animation-timing-function:linear;animation-iteration-count:infinite;animation-play-state:paused}
+.tt-season-atmosphere[data-running="true"] .tt-season-particle{animation-play-state:running}
+.tt-season-atmosphere[data-motion="off"] .tt-season-particles{display:none}
+.tt-season-atmosphere[data-motion="on"][data-running="true"] .tt-season-aurora{animation:ttSeasonAurora 13s ease-in-out infinite alternate}
+@keyframes ttSeasonAurora{from{transform:translate3d(-1%,0,0);opacity:.55}to{transform:translate3d(3%,1%,0);opacity:.95}}
+/* Spring: gently falling rose-satin petals, with a three-dimensional flip. */
+.noir-couture[data-tt-season="spring"] .tt-season-particle{background:radial-gradient(ellipse at 40% 27%,#fff0ea 0%,#e3adbc 37%,#a66582 80%);border-radius:72% 27% 70% 35%;box-shadow:inset 0 1px 1px #fff5,0 0 4px #d597ae33;animation-name:ttSeasonPetal}
+.noir-couture[data-tt-season="spring"] .tt-season-particle.tone-1{background:radial-gradient(ellipse at 40% 20%,#fff9ee,#d7c3a8 90%)}
+@keyframes ttSeasonPetal{0%{transform:translate3d(0,-35px,0) rotateZ(var(--rot)) rotateY(0deg);opacity:0}12%{opacity:var(--alpha)}49%{transform:translate3d(var(--drift),280px,0) rotateZ(180deg) rotateY(120deg);opacity:var(--alpha)}88%{opacity:var(--alpha)}100%{transform:translate3d(calc(var(--drift)*-1),790px,0) rotateZ(400deg) rotateY(270deg);opacity:0}}
+/* Summer: a soft sun flare and ascending warm champagne light particles. */
+.noir-couture[data-tt-season="summer"] .tt-season-particle{top:auto;bottom:0;border-radius:50%;background:radial-gradient(circle,#fff1ce,#e5b96f 33%,#db9f3233 68%,transparent 78%);box-shadow:0 0 8px #e7b76544;animation-name:ttSeasonSolar}
+.noir-couture[data-tt-season="summer"] .tt-season-particle.tone-0{width:calc(var(--size) + 8px);height:calc(var(--size) + 8px);filter:blur(1px)}
+@keyframes ttSeasonSolar{0%{transform:translate3d(0,14px,0) scale(.6);opacity:0}18%{opacity:var(--alpha)}60%{transform:translate3d(var(--drift),-360px,0) scale(1.25);opacity:.47}100%{transform:translate3d(calc(var(--drift)*-1),-790px,0) scale(.65);opacity:0}}
+/* Autumn: small metallic copper leaves turn slowly in the air. */
+.noir-couture[data-tt-season="autumn"] .tt-season-particle{background:linear-gradient(125deg,#f5cd9e,#ca8151 49%,#7c352b);border-radius:0 100% 0 100%;box-shadow:inset 0 1px 1px #ffe4ba66,0 2px 5px #442c242c;animation-name:ttSeasonLeaf}
+.noir-couture[data-tt-season="autumn"] .tt-season-particle:after{content:"";position:absolute;inset:0;background:linear-gradient(48deg,transparent 47%,#f6c88b99 49%,#f6c88b99 51%,transparent 53%)}
+.noir-couture[data-tt-season="autumn"] .tt-season-particle.tone-2{background:linear-gradient(130deg,#e6bf76,#aa682d 65%,#65442c)}
+@keyframes ttSeasonLeaf{0%{transform:translate3d(0,-30px,0) rotateZ(var(--rot)) rotateX(0deg);opacity:0}10%{opacity:var(--alpha)}45%{transform:translate3d(calc(var(--drift)*1.5),270px,0) rotateZ(200deg) rotateX(80deg);opacity:var(--alpha)}92%{opacity:var(--alpha)}100%{transform:translate3d(calc(var(--drift)*-1),790px,0) rotateZ(430deg) rotateX(220deg);opacity:0}}
+/* Winter: frosted particles and snow crystals, with holiday-only gold sparkles. */
+.noir-couture[data-tt-season="winter"] .tt-season-particle{border-radius:50%;background:#f1f5f9;box-shadow:0 0 6px #b9d6df77;animation-name:ttSeasonSnow}
+.noir-couture[data-tt-season="winter"] .tt-season-particle.tone-0{width:calc(var(--size) + 6px);height:calc(var(--size) + 6px);border-radius:0;clip-path:polygon(42% 0,58% 0,58% 35%,88% 17%,97% 32%,68% 50%,97% 68%,88% 83%,58% 65%,58% 100%,42% 100%,42% 65%,12% 83%,3% 68%,32% 50%,3% 32%,12% 17%,42% 35%);background:#f3f7fa;filter:drop-shadow(0 0 3px #a7c7dc88)}
+@keyframes ttSeasonSnow{0%{transform:translate3d(0,-18px,0) rotateZ(var(--rot));opacity:0}10%{opacity:var(--alpha)}50%{transform:translate3d(var(--drift),290px,0) rotateZ(90deg);opacity:var(--alpha)}90%{opacity:var(--alpha)}100%{transform:translate3d(calc(var(--drift)*-1),790px,0) rotateZ(180deg);opacity:0}}
+.tt-season-festive{position:absolute;inset:0;pointer-events:none}
+.tt-season-festive span{position:absolute;display:block;width:11px;height:11px;background:#f0d8a5;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);filter:drop-shadow(0 0 6px #e6bf7a);opacity:.5}
+.tt-season-festive span:nth-child(1){top:8%;left:48%}.tt-season-festive span:nth-child(2){top:17%;left:92%;width:16px;height:16px}.tt-season-festive span:nth-child(3){bottom:9%;left:42%}.tt-season-festive span:nth-child(4){top:34%;right:4%;width:7px;height:7px}
+.tt-season-atmosphere[data-running="true"] .tt-season-festive span{animation:ttSeasonTwinkle 3.5s ease-in-out infinite alternate}
+.tt-season-festive span:nth-child(2n){animation-delay:-1.6s!important}
+@keyframes ttSeasonTwinkle{from{opacity:.25;transform:scale(.7)}to{opacity:.8;transform:scale(1.2)}}
+@media(max-width:650px){.noir-couture .tt-season-badge{margin:0 0 15px;gap:7px;padding:5px 7px;min-height:43px;border-radius:12px}.tt-season-emblem{width:30px;height:30px;flex-basis:30px}.tt-season-emblem svg{width:21px;height:21px}.tt-season-caption strong{font-size:11px}.tt-season-caption small{font-size:10px}.noir-couture .tt-season-toggle{min-width:76px;padding:6px;font-size:9px;min-height:31px}.tt-season-atmosphere{z-index:4}.tt-season-particle:nth-child(n+12){display:none}.tt-season-festive span:nth-child(2){top:8%;right:4%}}
+@media(max-width:350px){.noir-couture .tt-season-badge{gap:5px;padding:5px}.tt-season-caption small{white-space:normal}.noir-couture .tt-season-toggle{min-width:65px;gap:3px;padding:5px}.tt-season-emblem{width:28px;height:28px;flex-basis:28px}}
+@media(prefers-reduced-motion:reduce){.tt-season-particles{display:none!important}.tt-season-aurora,.tt-season-festive span,.tt-season-particle,.tt-season-emblem svg{animation:none!important;transform:none!important}.noir-couture .tt-season-toggle{transition:none}}
