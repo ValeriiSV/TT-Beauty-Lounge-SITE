@@ -3,11 +3,7 @@ const SUPABASE_URL = 'https://azfacbrdujwadnsoasnz.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_AwJd2SUhBwiL3OMaGGhkQw_j2kycR6X';
 const TELEGRAM_BOT = 'TTbeautylounge_bot';
 
-function escapeHtml(value) {
-  const element = document.createElement('div');
-  element.textContent = value;
-  return element.innerHTML;
-}
+function escapeHtml(v) { return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]); }
 
 async function loadApprovedReviews() {
   const response = await fetch(`${SUPABASE_URL}/rest/v1/reviews?select=name,rating,message&status=eq.approved&order=created_at.desc`, {
@@ -126,7 +122,7 @@ async function uploadBookingPhoto(file, bookingCode) {
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     button.textContent = 'Se trimite...';
-    if (form.querySelector('[name="bot-field"]').value) return;
+    if (form.querySelector('[name="bot-field"]').value) { button.disabled=false; button.textContent='Trimite recenzia'; return; }
     fetch(`${SUPABASE_URL}/rest/v1/reviews`, {
       method: 'POST',
       headers: {

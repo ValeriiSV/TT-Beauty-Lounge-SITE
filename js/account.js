@@ -6,7 +6,7 @@
   let authBusy = false;
   const $ = id => document.getElementById(id);
   const headers = token => ({ apikey: KEY, Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' });
-  const escapeHtml = value => { const element = document.createElement('div'); element.textContent = value ?? ''; return element.innerHTML; };
+  const escapeHtml = v => String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 
   function saveSession(data) {
     const session = { access_token: data.access_token, refresh_token: data.refresh_token, user: data.user };
@@ -30,9 +30,13 @@
   async function loadMyBookings() {
     const container = $('clientBookings');
     container.innerHTML = '<p>Se încarcă...</p>';
-    const response = await fetch(`${API}/rest/v1/appointments?select=id,service,preferred_date,preferred_time,status,quoted_price&client_user_id=eq.${window.ttClientUser.id}&order=created_at.desc`, { headers: headers(window.ttClientToken) });
+    const sessionToken = window.ttClientToken;
+    if (!sessionToken || !window.ttClientUser?.id) return;
+    const response = await fetch(`${API}/rest/v1/appointments?select=id,service,preferred_date,preferred_time,status,quoted_price&client_user_id=eq.${encodeURIComponent(window.ttClientUser.id)}&order=created_at.desc`, { headers: headers(sessionToken) });
+    if (window.ttClientToken !== sessionToken) return;
     if (!response.ok) { container.innerHTML = '<p>Programările nu au putut fi încărcate.</p>'; return; }
     const rows = await response.json();
+    if (window.ttClientToken !== sessionToken) return;
     container.innerHTML = rows.length ? rows.map(row => `<article class="client-booking"><strong>${escapeHtml(row.service)}</strong><br>${escapeHtml(ttBookingDate.format(row.preferred_date))} · ${escapeHtml(String(row.preferred_time).slice(0, 5))}<br>Statut: ${row.status === 'approved' ? 'Confirmată' : row.status === 'rejected' ? 'Refuzată' : 'În așteptare'}${row.quoted_price ? `<br>Preț estimat: ${escapeHtml(Number(row.quoted_price).toFixed(0))} MDL` : ''}</article>`).join('') : '<p>Nu ai încă programări.</p>';
   }
   function setBookingMode(signedIn) {
@@ -155,7 +159,13 @@
   }
   $('clientAuthForm').addEventListener('submit', event => submitAuth(event, false));
   $('clientRegisterForm').addEventListener('submit', event => submitAuth(event, true));
-  $('clientLogoutBtn').addEventListener('click', () => { clearSession(); $('bkName').value = ''; $('bkPhone').value = ''; showLoggedOut(); });
+  $('clientLogoutBtn').addEventListener('click', () => {
+    const oldToken=window.ttClientToken;
+    clearSession(); $('bkName').value = ''; $('bkPhone').value = '';
+    $('clientBookings').replaceChildren(); $('clientAccountName').textContent=''; $('clientAccountEmail').textContent='';
+    showLoggedOut();
+    if(oldToken) fetch(API+'/auth/v1/logout?scope=local',{method:'POST',headers:headers(oldToken)}).catch(()=>{});
+  });
   $('siteNotificationForm').addEventListener('submit', async event => {
     event.preventDefault();
     const message = $('siteNotificationMessage');

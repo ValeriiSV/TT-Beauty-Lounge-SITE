@@ -1,6 +1,6 @@
 (()=>{
 const API='https://azfacbrdujwadnsoasnz.supabase.co',KEY='sb_publishable_AwJd2SUhBwiL3OMaGGhkQw_j2kycR6X';
-const $=s=>document.querySelector(s),esc=v=>{const d=document.createElement('div');d.textContent=v??'';return d.innerHTML};
+const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const token=()=>window.ttClientToken||null,headers=()=>({apikey:KEY,Authorization:`Bearer ${token()}`,'Content-Type':'application/json'});
 async function api(path,{method='GET',body,prefer}={}){const r=await fetch(`${API}/rest/v1/${path}`,{method,headers:{...headers(),...(prefer?{Prefer:prefer}:{})},body:body?JSON.stringify(body):undefined});if(!r.ok)throw Error((await r.text())||'Eroare');if(r.status===204)return null;const t=await r.text();return t?JSON.parse(t):null}
 function smart(goal,history){const t=`${goal} ${history}`.toLowerCase();if(/balayage|airtouch|șuvi|suv/.test(t))return{service:'Vopsiri în tehnică',duration:'până la 5 h',note:'Confirmarea finală se face după evaluarea părului.'};if(/vops|culoare|ton/.test(t))return{service:'Vopsire / tonare',duration:'aprox. 1 h 30',note:'Nuanța se stabilește împreună cu Tatiana.'};if(/mireas|nunt/.test(t))return{service:'Coafură / Make-Up mireasă',duration:'1–2 h',note:'Adaugă inspirații în moodboard pentru o consultație mai bună.'};return{service:'Consultație + styling',duration:'de confirmat',note:'Specialistul va valida serviciul potrivit.'}}
