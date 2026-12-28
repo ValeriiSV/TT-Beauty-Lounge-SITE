@@ -89,7 +89,8 @@ const publicFiles=[
   "videos/vopsit-1.mp4",
   "videos/vopsit-2.mp4",
   "_headers",
-  "404.html"
+  "404.html",
+  "_redirects"
 ];
 const out=resolve('dist');
 await rm(out,{recursive:true,force:true});await mkdir(out,{recursive:true});

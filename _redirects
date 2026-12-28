@@ -1,0 +1,5 @@
+/supabase/* /not-found 302
+/scripts/* /not-found 302
+/tests/* /not-found 302
+/.env /not-found 302
+/.git/* /not-found 302
